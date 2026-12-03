@@ -23,11 +23,11 @@ export function Discovery() {
       <div className="container-x">
         <div className="max-w-3xl">
           <Reveal>
-            <p className="eyebrow text-bronze-deep">{t.discovery.eyebrow}</p>
+            <p className="eyebrow text-bronze">{t.discovery.eyebrow}</p>
           </Reveal>
           <RevealLines lines={[t.discovery.title]} className="font-display mt-6 text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02]" />
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-md text-ash">{t.discovery.intro}</p>
+            <p className="mt-6 max-w-md text-stone">{t.discovery.intro}</p>
           </Reveal>
         </div>
 
@@ -44,12 +44,12 @@ export function Discovery() {
                     aria-selected={active}
                     aria-controls="family-panel"
                     onClick={() => setFamily(f)}
-                    className={`relative min-h-12 shrink-0 px-6 text-sm transition-colors duration-500 ${active ? "text-ivory" : "text-obsidian hover:text-obsidian/70"}`}
+                    className={`relative min-h-12 shrink-0 px-6 text-sm transition-colors duration-500 ${active ? "text-cream" : "text-espresso hover:text-espresso/70"}`}
                   >
                     {active && (
-                      <m.span layoutId="fam-pill" className="absolute inset-0 bg-obsidian" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
+                      <m.span layoutId="fam-pill" className="absolute inset-0 rounded-full bg-espresso" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
                     )}
-                    <span className={`relative ${active ? "" : "border-b border-obsidian/20 pb-1"}`}>{t.families[f]}</span>
+                    <span className="relative">{t.families[f]}</span>
                   </button>
                 );
               })}
@@ -69,12 +69,12 @@ export function Discovery() {
             >
               <div className="lg:col-span-3">
                 <p className="font-display text-3xl italic rtl:not-italic">{t.families[family]}</p>
-                <p className="mt-4 max-w-xs text-sm leading-relaxed text-ash">{l(familyDescriptions[family])}</p>
+                <p className="mt-4 max-w-xs text-sm leading-relaxed text-stone">{l(familyDescriptions[family])}</p>
               </div>
 
               {first && (
                 <div className="lg:col-span-5">
-                  <p className="eyebrow mb-4 text-bronze-deep">{t.discovery.primary}</p>
+                  <p className="eyebrow mb-4 text-bronze">{t.discovery.primary}</p>
                   <LocaleLink href={`/product/${first.slug}`} className="group block">
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
@@ -83,9 +83,9 @@ export function Discovery() {
                     </div>
                     <div className="mt-5 flex items-baseline justify-between gap-4">
                       <div>
-                        <p className="eyebrow text-stone">N° {first.number}</p>
+                        <p className="eyebrow text-taupe">N° {first.number}</p>
                         <p className="font-display mt-2 text-3xl">{l(first.name)}</p>
-                        <p className="mt-2 text-sm text-ash">{allNotes(first).map((n) => l(n.name)).join(" · ")}</p>
+                        <p className="mt-2 text-sm text-stone">{allNotes(first).map((n) => l(n.name)).join(" · ")}</p>
                       </div>
                       <Price price={first.price} className="text-sm" />
                     </div>
@@ -97,8 +97,8 @@ export function Discovery() {
               )}
 
               <div className="lg:col-span-4">
-                {rest.length > 0 && <p className="eyebrow mb-4 text-stone">{t.discovery.matches}</p>}
-                <ul className="divide-y divide-obsidian/10 border-y border-obsidian/10">
+                {rest.length > 0 && <p className="eyebrow mb-4 text-taupe">{t.discovery.matches}</p>}
+                <ul className="divide-y divide-espresso/10 border-y border-espresso/10">
                   {rest.map((p) => (
                     <li key={p.id}>
                       <LocaleLink href={`/product/${p.slug}`} className="group flex items-center gap-5 py-4">
@@ -106,7 +106,7 @@ export function Discovery() {
                           <ProductStage product={p} className="size-full" />
                         </span>
                         <span className="flex-1">
-                          <span className="eyebrow block text-stone">N° {p.number}</span>
+                          <span className="eyebrow block text-taupe">N° {p.number}</span>
                           <span className="font-display mt-1.5 block text-xl">{l(p.name)}</span>
                         </span>
                         <ArrowIcon className="size-4 opacity-40 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />

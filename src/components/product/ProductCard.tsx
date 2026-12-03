@@ -3,21 +3,25 @@
 import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 import { ProductStage } from "@/components/art/ProductStage";
+import { NoteSwatch } from "@/components/product/NoteSwatch";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Price } from "@/components/ui/Price";
-import { HeartIcon, PlusIcon } from "@/components/ui/Icons";
+import { BagIcon, HeartIcon } from "@/components/ui/Icons";
 import { useI18n } from "@/lib/i18n/provider";
 import { cart } from "@/lib/state/cart";
 import { useWishlist, wishlist } from "@/lib/state/wishlist";
-import { allNotes, type Product } from "@/lib/data/products";
+import type { Product } from "@/lib/data/products";
 import { track } from "@/components/analytics/Analytics";
 import { fmt } from "@/lib/i18n";
 
+/**
+ * Collection card: photograph on top, then name, family, a short line, three
+ * key notes as ingredient tiles, and a full-width add-to-bag bar with price.
+ * `aspect`, `tone` and `sizes` are accepted for older call sites.
+ */
 export function ProductCard({
   product: p,
-  aspect = "aspect-[4/5]",
-  tone = "light",
-  sizes,
+  aspect = "aspect-[16/10]",
 }: {
   product: Product;
   aspect?: string;
@@ -28,78 +32,77 @@ export function ProductCard({
   const saved = useWishlist((s) => s.ids.includes(p.id));
   const [added, setAdded] = useState(false);
   const name = l(p.name);
-  const muted = tone === "light" ? "text-ash" : "text-stone";
+  const keyNotes = [p.notes.top[0], p.notes.heart[0], p.notes.base[0]].filter(Boolean);
 
   return (
-    <article className="group relative">
+    <article className="card group flex h-full flex-col overflow-hidden">
       <div className={`relative overflow-hidden ${aspect}`}>
         <LocaleLink href={`/product/${p.slug}`} aria-label={fmt(t.product.view, { name })} className="absolute inset-0 block">
-          <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.045]">
-            <ProductStage product={p} className="size-full" />
+          <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
+            <ProductStage product={p} rounded={false} className="size-full" />
           </div>
-          {/* light sweep on hover */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 -start-full w-2/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[.07] to-transparent transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-[250%] rtl:group-hover:-translate-x-[250%]"
-          />
         </LocaleLink>
-
-        <span className="eyebrow pointer-events-none absolute start-5 top-5 text-ivory/70">N° {p.number}</span>
-
         <button
           type="button"
           onClick={() => wishlist.toggle(p.id)}
           aria-pressed={saved}
           aria-label={saved ? t.product.wishlistRemove : t.product.wishlistAdd}
-          className="absolute end-3 top-3 grid size-11 place-items-center text-ivory/80 transition-colors hover:text-ivory"
+          className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-cream/80 text-espresso backdrop-blur transition-colors hover:bg-cream"
         >
-          <HeartIcon filled={saved} className={`size-5 transition-transform duration-500 ${saved ? "scale-110 text-bronze-light" : ""}`} />
+          <HeartIcon filled={saved} className={`size-[18px] ${saved ? "text-bronze" : ""}`} />
         </button>
-
-        {/* quick add: always visible on touch, revealed on hover for pointer devices */}
-        <div className="absolute inset-x-3 bottom-3 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
-          <button
-            type="button"
-            onClick={() => {
-              cart.addProduct(p.id, 1, { open: false });
-              track("add_to_cart", { item_id: p.id, value: p.price.AED, currency: "AED" });
-              setAdded(true);
-              window.setTimeout(() => setAdded(false), 1800);
-            }}
-            className="btn relative w-full overflow-hidden bg-ivory/95 text-obsidian hover:bg-ivory"
-            aria-label={`${t.collection.quickAdd} — ${name}`}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <m.span
-                key={added ? "added" : "add"}
-                initial={{ y: 14, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -14, opacity: 0 }}
-                transition={{ duration: 0.35 }}
-                className="inline-flex items-center gap-3"
-              >
-                {added ? t.collection.added : (
-                  <>
-                    <PlusIcon className="size-3.5" /> {t.collection.quickAdd}
-                  </>
-                )}
-              </m.span>
-            </AnimatePresence>
-          </button>
-        </div>
       </div>
 
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <p className={`eyebrow ${muted}`}>{l(p.familyLabel)}</p>
-          <h3 className={`font-display mt-2.5 leading-tight ${sizes === "lg" ? "text-3xl md:text-4xl" : "text-2xl"}`}>
-            <LocaleLink href={`/product/${p.slug}`} className="hover:opacity-80">
-              {name}
-            </LocaleLink>
-          </h3>
-          <p className={`mt-2 text-sm ${muted}`}>{allNotes(p).map((n) => l(n.name)).join(" · ")}</p>
+      <div className="flex flex-1 flex-col px-6 pb-6 pt-5 sm:px-7">
+        <h3 className="font-display text-[1.9rem] leading-tight font-medium">
+          <LocaleLink href={`/product/${p.slug}`} className="hover:opacity-80">
+            {name}
+          </LocaleLink>
+        </h3>
+        <p className="eyebrow mt-2 text-bronze">
+          N° {p.number} · {l(p.familyLabel)}
+        </p>
+        <p className="mt-3 text-[15px] leading-relaxed text-stone">{l(p.tagline)}</p>
+
+        <div className="mt-5 flex items-start gap-4 border-t border-espresso/10 pt-4">
+          <span className="pt-4 text-xs text-stone">{t.collection.notes}</span>
+          <div className="ms-auto flex gap-3">
+            {keyNotes.map((n) => (
+              <NoteSwatch key={n.id} id={n.id} label={l(n.name)} />
+            ))}
+          </div>
         </div>
-        <Price price={p.price} className="shrink-0 pt-6 text-sm" />
+
+        <div className="min-h-6 flex-1" />
+        <button
+          type="button"
+          onClick={() => {
+            cart.addProduct(p.id, 1, { open: false });
+            track("add_to_cart", { item_id: p.id, value: p.price.AED, currency: "AED" });
+            setAdded(true);
+            window.setTimeout(() => setAdded(false), 1800);
+          }}
+          aria-label={`${t.product.addToBag} — ${name}`}
+          className="btn btn-solid-dark w-full justify-between px-6 shadow-[0_8px_20px_-8px_rgba(46,33,27,.5)]"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <m.span
+              key={added ? "added" : "add"}
+              initial={{ y: 12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -12, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-2.5"
+            >
+              <BagIcon className="size-[18px]" />
+              {added ? t.collection.added : t.product.addToBag}
+            </m.span>
+          </AnimatePresence>
+          <span className="flex items-center gap-4">
+            <span aria-hidden className="h-5 w-px bg-cream/25" />
+            <Price price={p.price} />
+          </span>
+        </button>
       </div>
     </article>
   );

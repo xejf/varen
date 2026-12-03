@@ -23,6 +23,7 @@ const ar: Dictionary = {
     languageLabel: "Switch language to English",
     home: "الرئيسية",
     bundles: "المجموعات المميّزة",
+    tabs: { home: "الرئيسية", shop: "المتجر", finder: "اكتشف", saved: "المفضّلة", bag: "الحقيبة" },
   },
   hero: {
     eyebrow: "دار ڤارين · المجموعة الأولى",
@@ -35,8 +36,9 @@ const ar: Dictionary = {
     caption: "عود منتصف الليل · كريم جسم معطّر · ٢٠٠ مل",
   },
   collection: {
-    eyebrow: "المجموعة",
-    title: "خمسة عطور مميّزة، صيغت للبشرة.",
+    eyebrow: "المجموعة المميّزة",
+    title: "كريمات الجسم المعطّرة",
+    altTitle: "Fragrance Body Creams",
     intro:
       "يُبنى كل كريم جسم من ڤارين كما يُبنى العطر الفاخر — بمقدّمة وقلب وقاعدة — ثم يُمزج في كريمٍ غنيّ ترتديه كل يوم.",
     viewAll: "عرض جميع العطور",
@@ -129,6 +131,15 @@ const ar: Dictionary = {
     whatsapp: "واتساب",
   },
   product: {
+    bodyCream: "كريم الجسم المعطّر",
+    scentNotes: "النوتات العطرية",
+    explore: "استكشف المجموعة",
+    ritualTitle: "طقس العطر",
+    ritualSub: "تعبيرٌ أغنى عن بصمتك.",
+    ritualBody: "كريم جسم غنيّ صيغ كما يُصاغ العطر الفاخر، لترتديه وحده أو تحت عطرك المفضّل.",
+    ritualApply: "بعد الاستحمام",
+    ritualScent: "على نقاط النبض",
+    ritualLayer: "تحت عطرك",
     size: "الحجم",
     quantity: "الكمية",
     decrease: "تقليل الكمية",
@@ -160,7 +171,7 @@ const ar: Dictionary = {
     related: "قد يعجبك أيضاً",
     packaging: "التغليف",
     concept: "مفهوم · قيد التطوير",
-    conceptNote: "جزء من مجموعتنا المفاهيمية الأولى. الصور تصوّرات مفاهيمية، والتصوير النهائي للمنتج قيد الإنتاج.",
+    conceptNote: "جزء من مجموعتنا المفاهيمية الأولى. تصوير المنتج قيد الإنتاج.",
     pending: "بانتظار التأكيد",
     details: "التفاصيل",
     image: "الصورة {n} من {t}",
@@ -367,7 +378,7 @@ const ar: Dictionary = {
   },
   common: {
     pending: "بانتظار التأكيد",
-    concept: "تصوّر مفاهيمي",
+    concept: "الصورة قريباً",
     notFound: "تعذّر العثور على هذه الصفحة.",
     backHome: "العودة إلى الرئيسية",
     whatsappPending: "سيتوفّر الدعم عبر واتساب عند الإطلاق.",

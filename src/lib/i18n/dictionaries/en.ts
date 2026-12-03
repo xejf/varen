@@ -21,6 +21,7 @@ const en = {
     languageLabel: "Switch language to Arabic",
     home: "Home",
     bundles: "Signature Sets",
+    tabs: { home: "Home", shop: "Shop", finder: "Discover", saved: "Saved", bag: "Bag" },
   },
   hero: {
     eyebrow: "Maison VAREN · Collection I",
@@ -33,8 +34,10 @@ const en = {
     caption: "Midnight Oud · Fragrance Body Cream · 200 ml",
   },
   collection: {
-    eyebrow: "The Collection",
-    title: "Five signatures, composed for the skin.",
+    eyebrow: "The Signature Collection",
+    title: "Fragrance Body Creams",
+    /** Shown under the title in the other language, as on the printed jar. */
+    altTitle: "مجموعة كريمات الجسم المعطّرة",
     intro:
       "Each VAREN body cream is built like a fine fragrance — with a top, a heart and a base — then folded into a rich cream you wear every day.",
     viewAll: "View all fragrances",
@@ -127,6 +130,15 @@ const en = {
     whatsapp: "WhatsApp",
   },
   product: {
+    bodyCream: "Fragrance Body Cream",
+    scentNotes: "Scent Notes",
+    explore: "Explore the Collection",
+    ritualTitle: "The Fragrance Ritual",
+    ritualSub: "A richer expression of your signature.",
+    ritualBody: "A rich body cream composed the way a fine fragrance is — to wear on its own, or beneath the perfume you already love.",
+    ritualApply: "After the shower",
+    ritualScent: "On pulse points",
+    ritualLayer: "Beneath your fragrance",
     size: "Size",
     quantity: "Quantity",
     decrease: "Decrease quantity",
@@ -160,7 +172,7 @@ const en = {
     packaging: "Packaging",
     concept: "Concept · In development",
     conceptNote:
-      "Part of our debut concept collection. Images are concept renders; final product photography is in production.",
+      "Part of our debut concept collection. Product photography is in production.",
     pending: "Pending confirmation",
     details: "Details",
     image: "Image {n} of {t}",
@@ -369,7 +381,7 @@ const en = {
   },
   common: {
     pending: "Pending confirmation",
-    concept: "Concept render",
+    concept: "Photograph to come",
     notFound: "This page could not be found.",
     backHome: "Return home",
     whatsappPending: "WhatsApp support will be available at launch.",

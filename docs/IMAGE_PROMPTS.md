@@ -1,10 +1,10 @@
 # VAREN — Photography & Image-Generation Prompts
 
-No image-generation tool was available while building, so the site ships with **code-rendered concept art** (parametric jar + material studies), each labelled "Concept render". Use the prompts below with your image model of choice (Midjourney v7, Imagen, Flux, GPT-Image) or as a brief for a photographer, then register files in `src/lib/data/assets.ts`.
+The site ships with **photo slots** — velvet placeholders that print their shot id (e.g. `N° 04 · Front`, `Hero · Campaign`). Use the prompts below with your image model of choice or as a brief for a photographer, then register each file in `src/lib/data/assets.ts` under the same id (`productPhotos` for product views, `editorialPhotos` for the rest).
 
 ## Global art direction (prepend to every prompt)
 
-> Luxury fragrance campaign photography, private architectural residence between Milan and Dubai, warm directional architectural light, deep shadows, travertine and Nero Marquina marble, quiet and cinematic, medium-format, 85 mm, f/5.6, subtle film grain, colour palette obsidian #101010, warm ivory #F4F0E8, champagne bronze #B69A70, dark espresso #261C17, stone grey #A29D94. No people's faces, no text other than the VAREN logotype, no other brands.
+> Niche luxury fragrance campaign photography, warm cream backdrop with soft window-light shadows falling diagonally, raw travertine stone blocks as plinths, occasional deep velvet fabric in the jar's colour, palette cream #F4EFE7, stone #EBE3D7, espresso #2E211B. Soft natural light. No other brands' bottles or logos, no people's faces, no text other than the VAREN logotype.
 
 ## Packaging spec (keep identical across all shots)
 
@@ -20,28 +20,32 @@ No image-generation tool was available while building, so the site ships with **
 
 ## Product shots (×5 fragrances, 4 views each — matches the PDP gallery)
 
-1. **front** (4:5, 2400×3000) — `[packaging spec, colour X / metal Y], centred, three-quarter front at eye level, on a dark polished stone surface with soft reflection, background a gradient of the jar colour falling into black, single soft key light from upper left, thin rim light right.`
-2. **arch** (5:4, 3000×2400) — `[packaging spec], placed on a travertine plinth in front of a tall arched travertine niche glowing with warm hidden light, Nero marble walls, dark floor line, incense haze.`
-3. **lid** (4:5) — `top-down macro of the brushed [metal] lid with the blind-embossed VAREN logotype, resting on warm travertine, soft shadow lower right.`
-4. **texture** (16:9) — `macro of an ivory body-cream swirl with glossy peaks, faint [jar colour] tint in the shadows, shallow depth of field.`
+Slot ids: `N° 0X · Front / Campaign / Lid / Texture` → register as `"<product-id>:front|arch|lid|texture"`.
+
+1. **front** (4:5, 2400×3000) — `[packaging spec, colour X / metal Y], centred, three-quarter front at eye level, standing on travertine stone block, velvet backdrop falling into darkness, single soft key light upper left, thin warm rim light right.`
+2. **arch / Campaign** (5:4, 3000×2400) — `[packaging spec], on a low plinth wrapped in travertine stone, deep velvet drapery behind, a single pool of soft window light, faint haze.`
+3. **lid** (4:5) — `top-down macro of the brushed [metal] lid with the blind-embossed VAREN logotype, resting on travertine stone, soft shadow lower right.`
+4. **texture** (16:9) — `macro of a white body-cream swirl with glossy peaks on a soft white ground, faint cool shadow, shallow depth of field.`
 
 ## Editorial / homepage assets
 
-| ID | Ratio | Prompt |
-|---|---|---|
-| `hero-campaign` | 16:9 + 9:16 crop | Midnight Oud jar on a travertine plinth before a monumental arched niche lit warm from within, dark marble walls, thin smoke drifting, floor in shadow; composition leaves the left 45 % dark for typography. |
-| `art-cream` | 16:11 | Extreme macro of rich ivory cream texture, silky folds, raking light, warm highlights. |
-| `art-materials` | 3:4 | Still life of raw materials on dark stone: oud wood chips, cured tobacco leaves, amber resin pieces, split vanilla pods, saffron threads, cardamom pods; warm side light. |
-| `art-trail` | 3:4 | Top-down of the bronze lid on travertine, one cardamom pod beside it. |
-| `ritual-1` | 4:5 | Steam-softened bathroom of dark stone, a man's forearm (no face) applying cream, water droplets, warm light. |
-| `ritual-2` | 4:5 | All five VAREN jars in a gentle arc on travertine, central jar slightly forward. |
-| `ritual-3` | 4:5 | A VAREN jar beside an unbranded clear fragrance flacon on Nero marble, warm spotlight. |
-| `story-lineup` | 4:3 | The five jars on a long travertine console in a Milanese salon, late-afternoon light through tall windows. |
-| `story-texture` | 3:4 | Cream swatch on ivory paper, bronze spatula. |
-| `og-image` | 1200×630 | Midnight Oud jar centred on dark stone, VAREN wordmark top-centre in ivory. |
+| Slot id (on placeholder) | Register as | Ratio | Prompt |
+|---|---|---|---|
+| Hero · Campaign | `hero-campaign` | 16:8 desktop + 4:5 phone crop | Midnight Oud jar centred on travertine stone, deep velvet drapery behind, one soft window light from above, generous empty space around the jar. |
+| Art · Cream | `art-cream` | 16:11 | Extreme macro of white cream texture, silky folds, raking cool light. |
+| Art · Materials | `art-materials` | 3:4 | Raw materials on travertine stone: oud wood chips, tobacco leaf, amber resin, vanilla pod, saffron threads, cardamom; soft window light. |
+| Ritual · I | `ritual-1` | 4:5 | A man's forearm (no face) applying cream, white towel, soft white light. |
+| Ritual · II | `ritual-2` | 4:5 | All five VAREN jars in a gentle arc on travertine stone. |
+| Ritual · III | `ritual-3` | 4:5 | A VAREN jar beside an unbranded clear fragrance flacon on travertine stone, soft window light. |
+| Story · Lineup | `story-lineup` | 4:3 | The five jars on a long velvet-covered console in a dark salon, one window of cool evening light. |
+| Story · Texture | `story-texture` | 3:4 | Cream swatch on white paper, silver spatula. |
+| og-image | `public/og.jpg` | 1200×630 | Midnight Oud jar centred on travertine stone, VAREN wordmark top-centre in white. |
 
 ## Material study references (for the photographer)
 Oud wood, tobacco leaves, amber resin, vanilla pods, travertine, dark marble, brushed metallic lids, cream texture macro — as listed in the brief.
 
 ## Licensing
 Commission or generate images you own outright. Do not use stock images of other brands' products or recognisable interiors.
+
+## Scent-note tiles
+Square ingredient close-ups (1:1, 600×600) on cream or stone, soft window light — one per note id in `src/lib/data/products.ts` (saffron, jasmine, amber, cedarwood, pineapple, bergamot, birch, musk, tobacco, honey, vanilla, cinnamon, oud, rose, incense, apple, cardamom, sandalwood). Register in `notePhotos` in `src/lib/data/assets.ts`.

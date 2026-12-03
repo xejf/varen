@@ -1,24 +1,51 @@
 /**
  * Photography registry.
  *
- * Every visual in the store is currently a code-rendered concept (see
- * components/art). When real photography is produced, drop the files in
- * /public/images/... and set `src` here — the matching ProductStage view
- * switches to an optimized next/image automatically. Prompts for every asset
- * live in docs/IMAGE_PROMPTS.md.
+ * The store ships with elegant photo placeholders (components/art/PhotoSlot)
+ * until campaign photography exists. Drop files in /public/images/... and set
+ * `src` here — every slot with a matching id switches to an optimized
+ * next/image automatically. Shot briefs for every id live in
+ * docs/IMAGE_PROMPTS.md.
  */
-import type { StageView } from "@/components/art/ProductStage";
+import type { Localized } from "@/lib/i18n/config";
 
-export type PhotoAsset = { src: string | null; alt: { en: string; ar: string } };
+export type StageView = "front" | "arch" | "lid" | "texture";
 
-type Key = `${string}:${StageView}`;
+export type PhotoAsset = { src: string | null; alt: Localized };
 
-export const productPhotos: Partial<Record<Key, PhotoAsset>> = {
-  // Example once available:
+/** Product shots, keyed `${productId}:${view}` (e.g. "midnight-oud:front"). */
+export const productPhotos: Partial<Record<`${string}:${StageView}`, PhotoAsset>> = {
   // "midnight-oud:front": { src: "/images/products/midnight-oud-front.jpg", alt: { en: "Midnight Oud body cream", ar: "كريم عود منتصف الليل" } },
+};
+
+/** Editorial / campaign shots, keyed by the ids in docs/IMAGE_PROMPTS.md. */
+export type EditorialId =
+  | "hero-campaign"
+  | "art-cream"
+  | "art-materials"
+  | "art-trail"
+  | "ritual-1"
+  | "ritual-2"
+  | "ritual-3"
+  | "story-lineup"
+  | "story-texture"
+  | "discovery";
+
+export const editorialPhotos: Partial<Record<EditorialId, PhotoAsset>> = {
+  // "hero-campaign": { src: "/images/campaign/hero.jpg", alt: { en: "…", ar: "…" } },
 };
 
 export const getProductPhoto = (productId: string, view: StageView) => {
   const a = productPhotos[`${productId}:${view}`];
   return a?.src ? a : null;
+};
+
+export const getEditorialPhoto = (id: EditorialId) => {
+  const a = editorialPhotos[id];
+  return a?.src ? a : null;
+};
+
+/** Ingredient photographs for scent-note tiles, keyed by note id (e.g. "saffron"). */
+export const notePhotos: Partial<Record<string, string>> = {
+  // saffron: "/images/notes/saffron.jpg",
 };

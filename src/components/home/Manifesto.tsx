@@ -14,10 +14,10 @@ export function Manifesto() {
   const words = t.manifesto.quote.split(" ");
 
   return (
-    <section ref={ref} aria-label={t.manifesto.eyebrow} className="grain relative bg-obsidian py-32 text-ivory md:py-52">
+    <section ref={ref} aria-label={t.manifesto.eyebrow} className="velvet relative py-32 text-cream md:py-52">
       <div className="container-x relative z-[2]">
         <div className="mx-auto max-w-5xl">
-          <div className="flex items-center gap-4 text-bronze">
+          <div className="flex items-center gap-4 text-sand">
             <Monogram className="h-6 w-auto" />
             <span className="eyebrow">{t.manifesto.eyebrow}</span>
           </div>
@@ -34,7 +34,7 @@ export function Manifesto() {
               )}
             </p>
           </blockquote>
-          <div className="mt-14 h-px w-24 bg-bronze/60" />
+          <div className="mt-14 h-px w-24 bg-sand/60" />
         </div>
       </div>
     </section>

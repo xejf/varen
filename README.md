@@ -34,7 +34,7 @@ src/
     sitemap.ts robots.ts icon.svg
   proxy.ts               locale negotiation (cookie → Accept-Language → en)
   components/
-    art/                 Jar, ProductStage, material Textures (concept renders)
+    art/                 PhotoSlot + ProductStage (photo placeholders until photography)
     brand/               Wordmark + Monogram
     home/                homepage sections
     product/             card, detail, pyramid, related

@@ -13,7 +13,7 @@ export function WishlistView() {
   if (!items.length) {
     return (
       <div className="py-20 text-center">
-        <p className="font-display text-3xl text-obsidian/70">{t.wishlist.empty}</p>
+        <p className="font-display text-3xl text-espresso/70">{t.wishlist.empty}</p>
         <LocaleLink href="/collection" className="btn btn-solid-dark mt-10">
           {t.cart.emptyCta}
         </LocaleLink>

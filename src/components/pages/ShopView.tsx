@@ -38,7 +38,7 @@ function Inner() {
     <div className="paper pb-28">
       <div className="container-x">
         {/* toolbar */}
-        <div className="sticky top-[var(--header-h)] z-20 -mx-5 border-y border-obsidian/10 bg-ivory/95 px-5 py-3 md:-mx-10 md:px-10 xl:-mx-16 xl:px-16">
+        <div className="sticky top-[var(--header-h)] z-20 -mx-5 border-y border-espresso/10 bg-cream/95 px-5 py-3 md:-mx-10 md:px-10 xl:-mx-16 xl:px-16">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1" role="group" aria-label={t.shop.family}>
               {(["all", ...familyIds] as const).map((f) => (
@@ -47,14 +47,14 @@ function Inner() {
                   type="button"
                   aria-pressed={family === f}
                   onClick={() => setFamily(f)}
-                  className={`min-h-10 shrink-0 px-4 text-sm transition-colors duration-300 ${family === f ? "bg-obsidian text-ivory" : "hover:bg-obsidian/5"}`}
+                  className={`min-h-10 shrink-0 rounded-full px-4 text-sm transition-colors duration-300 ${family === f ? "bg-espresso text-cream" : "bg-espresso/[.04] hover:bg-espresso/10"}`}
                 >
                   {f === "all" ? t.shop.all : t.families[f]}
                 </button>
               ))}
             </div>
             <div className="flex items-center gap-4">
-              <label className="flex min-h-10 flex-1 items-center gap-2 border-b border-obsidian/20 lg:w-56 lg:flex-none">
+              <label className="flex min-h-10 flex-1 items-center gap-2 border-b border-espresso/20 lg:w-56 lg:flex-none">
                 <SearchIcon className="size-4 opacity-60" />
                 <span className="sr-only">{t.shop.search}</span>
                 <input
@@ -62,11 +62,11 @@ function Inner() {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder={t.search.placeholder}
-                  className="w-full bg-transparent text-sm placeholder:text-stone focus:outline-none"
+                  className="w-full bg-transparent text-sm placeholder:text-taupe focus:outline-none"
                 />
               </label>
               <label className="flex items-center gap-2 text-sm">
-                <span className="eyebrow hidden text-stone sm:inline">{t.shop.sort}</span>
+                <span className="eyebrow hidden text-taupe sm:inline">{t.shop.sort}</span>
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as Sort)}
@@ -81,7 +81,7 @@ function Inner() {
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-between text-sm text-ash" aria-live="polite">
+        <div className="mt-8 flex items-center justify-between text-sm text-stone" aria-live="polite">
           <span>{fmt(t.shop.results, { n: list.length })}</span>
           {filtered && (
             <button type="button" onClick={() => { setFamily("all"); setQ(""); }} className="underline underline-offset-4">
@@ -106,27 +106,27 @@ function Inner() {
             ))}
           </AnimatePresence>
         </m.ul>
-        {list.length === 0 && <p className="py-24 text-center text-ash">{t.shop.none}</p>}
+        {list.length === 0 && <p className="py-24 text-center text-stone">{t.shop.none}</p>}
 
         {/* sets */}
-        <section aria-labelledby="sets-title" className="mt-28 border-t border-obsidian/10 pt-16">
+        <section aria-labelledby="sets-title" className="mt-28 border-t border-espresso/10 pt-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 id="sets-title" className="font-display text-4xl">{t.shop.sets}</h2>
-              <p className="mt-3 text-ash">{t.shop.setsIntro}</p>
+              <p className="mt-3 text-stone">{t.shop.setsIntro}</p>
             </div>
             <LocaleLink href="/bundles" className="eyebrow link-line inline-flex items-center gap-3">
               {t.bundles.build} <ArrowIcon className="size-4" />
             </LocaleLink>
           </div>
-          <ul className="mt-10 grid grid-cols-1 gap-px bg-obsidian/10 md:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-1 gap-px bg-espresso/10 md:grid-cols-3">
             {bundles.map((b) => (
-              <li key={b.id} className="bg-ivory">
-                <LocaleLink href={`/bundles?set=${b.id}`} className="group block p-8 transition-colors duration-500 hover:bg-ivory-deep">
+              <li key={b.id} className="bg-cream">
+                <LocaleLink href={`/bundles?set=${b.id}`} className="group block p-8 transition-colors duration-500 hover:bg-linen">
                   <p className="font-display text-2xl">{l(b.name)}</p>
-                  <p className="mt-2 text-sm text-ash">{l(b.description)}</p>
+                  <p className="mt-2 text-sm text-stone">{l(b.description)}</p>
                   <div className="mt-8 flex items-center justify-between">
-                    <Money amount={b.price.AED} className="eyebrow text-bronze-deep" />
+                    <Money amount={b.price.AED} className="eyebrow text-bronze" />
                     <ArrowIcon className="size-4 opacity-40 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />
                   </div>
                 </LocaleLink>

@@ -34,18 +34,18 @@ export function TrackView() {
     >
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
         <label className="block">
-          <span className="eyebrow text-stone">{t.track.order}</span>
-          <input value={order} onChange={(e) => setOrder(e.target.value)} className="mt-3 min-h-12 w-full border-b border-obsidian/30 bg-transparent text-lg focus:border-obsidian focus:outline-none" />
+          <span className="eyebrow text-taupe">{t.track.order}</span>
+          <input value={order} onChange={(e) => setOrder(e.target.value)} className="mt-3 min-h-12 w-full border-b border-espresso/30 bg-transparent text-lg focus:border-espresso focus:outline-none" />
         </label>
         <label className="block">
-          <span className="eyebrow text-stone">{t.track.email}</span>
-          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-3 min-h-12 w-full border-b border-obsidian/30 bg-transparent text-lg focus:border-obsidian focus:outline-none" />
+          <span className="eyebrow text-taupe">{t.track.email}</span>
+          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-3 min-h-12 w-full border-b border-espresso/30 bg-transparent text-lg focus:border-espresso focus:outline-none" />
         </label>
       </div>
       <button type="submit" disabled={loading} className="btn btn-solid-dark mt-10">
         {t.track.submit}
       </button>
-      <p role="status" aria-live="polite" className="mt-6 min-h-6 text-sm leading-relaxed text-ash">
+      <p role="status" aria-live="polite" className="mt-6 min-h-6 text-sm leading-relaxed text-stone">
         {msg}
       </p>
     </form>

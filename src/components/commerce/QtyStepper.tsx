@@ -24,7 +24,7 @@ export function QtyStepper({
   const h = size === "sm" ? "h-10" : "h-[3.25rem]";
   const w = size === "sm" ? "w-10" : "w-12";
   return (
-    <div className={`inline-flex items-center border border-obsidian/20 ${h}`} role="group" aria-label={t.product.quantity}>
+    <div className={`inline-flex items-center border border-espresso/20 ${h}`} role="group" aria-label={t.product.quantity}>
       <button
         type="button"
         className={`grid ${w} h-full place-items-center transition-opacity disabled:opacity-30`}

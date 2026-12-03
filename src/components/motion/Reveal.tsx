@@ -25,7 +25,7 @@ export function Reveal({
   return (
     <Comp
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
       transition={{ duration: reduce ? 0.3 : 1.1, ease: EASE.out, delay }}
@@ -72,7 +72,7 @@ export function RevealLines({
           <m.span
             className={`block ${lineClassName ?? ""}`}
             variants={{
-              hidden: reduce ? { opacity: 0 } : { y: "105%", opacity: 0 },
+              hidden: { y: "105%", opacity: 0 },
               show: { y: "0%", opacity: 1, transition: { duration: reduce ? 0.3 : 1.25, ease: EASE.out } },
             }}
           >

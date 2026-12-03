@@ -33,7 +33,7 @@ These are **concept products**. The site never states that they are manufactured
 - Longevity / projection → not published (FAQ explains why).
 - Reviews, ratings, customer counts, scarcity, "bestseller", discounts → none exist.
 - Product structured data (JSON-LD) is emitted **only** when a product's `status` becomes `"available"`.
-- Images are labelled **"Concept render"**.
+- Image positions are photo placeholders labelled **"Photograph to come"** — no drawn or faked product imagery.
 
 ## 3. Experience map
 

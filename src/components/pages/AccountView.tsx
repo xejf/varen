@@ -30,7 +30,7 @@ export function AccountView({ accountsEnabled, loginUrl }: { accountsEnabled: bo
               setSubmitted(true);
             }}
           >
-            <label htmlFor="acc-email" className="eyebrow text-stone">
+            <label htmlFor="acc-email" className="eyebrow text-taupe">
               {t.account.email}
             </label>
             <input
@@ -39,25 +39,25 @@ export function AccountView({ accountsEnabled, loginUrl }: { accountsEnabled: bo
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-3 min-h-12 w-full border-b border-obsidian/30 bg-transparent text-lg focus:border-obsidian focus:outline-none"
+              className="mt-3 min-h-12 w-full border-b border-espresso/30 bg-transparent text-lg focus:border-espresso focus:outline-none"
             />
             <button type="submit" className="btn btn-solid-dark mt-8 w-full sm:w-auto">
               {t.account.continue}
             </button>
-            <p role="status" className={`mt-6 border-s-2 border-bronze/60 ps-4 text-sm leading-relaxed text-ash ${submitted ? "" : "sr-only"}`}>
+            <p role="status" className={`mt-6 border-s-2 border-sand/60 ps-4 text-sm leading-relaxed text-stone ${submitted ? "" : "sr-only"}`}>
               {t.account.notConfigured}
             </p>
           </form>
         )}
       </div>
-      <div className="space-y-px bg-obsidian/10 lg:col-span-6 lg:col-start-7">
+      <div className="space-y-px bg-espresso/10 lg:col-span-6 lg:col-start-7">
         {[
           { title: t.account.orders, body: t.account.noOrders, href: "/track", cta: t.account.track },
           { title: t.nav.wishlist, body: t.wishlist.intro, href: "/wishlist", cta: t.account.wishlist },
         ].map((c) => (
-          <div key={c.title} className="bg-ivory p-8">
+          <div key={c.title} className="bg-cream p-8">
             <p className="font-display text-2xl">{c.title}</p>
-            <p className="mt-2 text-sm text-ash">{c.body}</p>
+            <p className="mt-2 text-sm text-stone">{c.body}</p>
             <LocaleLink href={c.href} className="eyebrow link-line mt-6 inline-flex items-center gap-3">
               {c.cta} <ArrowIcon className="size-4" />
             </LocaleLink>

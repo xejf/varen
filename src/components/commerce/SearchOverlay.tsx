@@ -3,7 +3,7 @@
 import { AnimatePresence, m } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Jar } from "@/components/art/Jar";
+import { ProductThumb } from "@/components/art/ProductStage";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Price } from "@/components/ui/Price";
 import { CloseIcon, SearchIcon, ArrowIcon } from "@/components/ui/Icons";
@@ -44,7 +44,7 @@ export function SearchOverlay() {
           role="dialog"
           aria-modal="true"
           aria-label={t.search.label}
-          className="paper fixed inset-0 z-[80] overflow-y-auto text-obsidian"
+          className="paper fixed inset-0 z-[80] overflow-y-auto text-espresso"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -69,10 +69,10 @@ export function SearchOverlay() {
                 router.push(`${href(locale, "/search")}?q=${encodeURIComponent(q.trim())}`);
               }}
             >
-              <label htmlFor="site-search" className="eyebrow text-stone">
+              <label htmlFor="site-search" className="eyebrow text-taupe">
                 {t.search.label}
               </label>
-              <div className="mt-5 flex items-center gap-4 border-b border-obsidian/30 pb-4 focus-within:border-obsidian">
+              <div className="mt-5 flex items-center gap-4 border-b border-espresso/30 pb-4 focus-within:border-espresso">
                 <SearchIcon className="size-7 shrink-0 opacity-60" />
                 <input
                   ref={inputRef}
@@ -82,19 +82,19 @@ export function SearchOverlay() {
                   onChange={(e) => setQ(e.target.value)}
                   placeholder={t.search.placeholder}
                   autoComplete="off"
-                  className="font-display w-full bg-transparent text-3xl placeholder:text-stone/70 focus:outline-none md:text-5xl"
+                  className="font-display w-full bg-transparent text-3xl placeholder:text-taupe/70 focus:outline-none md:text-5xl"
                 />
               </div>
 
               {!q && (
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <span className="eyebrow me-2 text-stone">{t.search.suggestions}</span>
+                  <span className="eyebrow me-2 text-taupe">{t.search.suggestions}</span>
                   {searchSuggestions[locale].map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => setQ(s)}
-                      className="min-h-10 border border-obsidian/15 px-4 text-sm transition-colors hover:border-obsidian"
+                      className="min-h-10 border border-espresso/15 px-4 text-sm transition-colors hover:border-espresso"
                     >
                       {s}
                     </button>
@@ -104,8 +104,8 @@ export function SearchOverlay() {
             </m.form>
 
             <div className="mx-auto mt-12 max-w-4xl" aria-live="polite">
-              {q && results.length === 0 && <p className="text-ash">{fmt(t.search.none, { q })}</p>}
-              <ul className="divide-y divide-obsidian/10">
+              {q && results.length === 0 && <p className="text-stone">{fmt(t.search.none, { q })}</p>}
+              <ul className="divide-y divide-espresso/10">
                 {results.map((p, i) => (
                   <m.li
                     key={p.id}
@@ -114,15 +114,13 @@ export function SearchOverlay() {
                     transition={{ duration: 0.6, ease: EASE.out, delay: i * 0.04 }}
                   >
                     <LocaleLink href={`/product/${p.slug}`} onClick={ui.closeSearch} className="group flex items-center gap-6 py-5">
-                      <span className="grid size-20 shrink-0 place-items-center bg-espresso">
-                        <Jar packaging={p.packaging} label={p.latinName} className="w-[84%]" />
-                      </span>
+                      <ProductThumb product={p} className="size-20 shrink-0" />
                       <span className="flex-1">
-                        <span className="eyebrow block text-stone">
+                        <span className="eyebrow block text-taupe">
                           N° {p.number} · {l(p.familyLabel)}
                         </span>
                         <span className="font-display mt-2 block text-2xl md:text-3xl">{l(p.name)}</span>
-                        <span className="mt-1 block text-sm text-ash">{allNotes(p).map((n) => l(n.name)).join(" · ")}</span>
+                        <span className="mt-1 block text-sm text-stone">{allNotes(p).map((n) => l(n.name)).join(" · ")}</span>
                       </span>
                       <Price price={p.price} className="hidden text-sm sm:block" />
                       <ArrowIcon className="size-5 opacity-40 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />

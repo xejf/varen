@@ -39,10 +39,10 @@ export function ConsentBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.8, ease: EASE.out }}
-          className="fixed inset-x-3 bottom-3 z-[60] border border-ivory/10 bg-obsidian p-5 text-ivory shadow-2xl sm:inset-x-auto sm:start-6 sm:bottom-6 sm:max-w-sm sm:p-6"
+          className="fixed inset-x-3 bottom-[calc(var(--tabbar-h)+0.75rem)] z-[60] rounded-3xl border border-cream/10 bg-espresso p-5 text-cream shadow-2xl sm:inset-x-auto sm:start-6 sm:bottom-6 sm:max-w-sm sm:p-6"
         >
-          <p className="eyebrow text-bronze">{t.consent.title}</p>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-ivory/75 sm:text-sm">
+          <p className="eyebrow text-sand">{t.consent.title}</p>
+          <p className="mt-2.5 text-[13px] leading-relaxed text-cream/75 sm:text-sm">
             {t.consent.body}{" "}
             <LocaleLink href="/care/privacy" className="underline underline-offset-4">
               {t.footer.privacy}

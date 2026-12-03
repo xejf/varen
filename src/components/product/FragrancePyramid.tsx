@@ -72,7 +72,7 @@ export function FragrancePyramid({ product }: { product: Product }) {
               />
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,.18)_50%,transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
               <span
-                className={`eyebrow absolute inset-x-0 text-center transition-colors duration-500 ${on ? "text-obsidian" : "text-ivory/80"}`}
+                className={`eyebrow absolute inset-x-0 text-center transition-colors duration-500 ${on ? "text-espresso" : "text-cream/80"}`}
                 style={{ top: `${(i / 3) * 100 + (i === 0 ? 20 : 15)}%` }}
               >
                 {label[layer]}
@@ -91,10 +91,10 @@ export function FragrancePyramid({ product }: { product: Product }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.55, ease: EASE.out }}
           >
-            <p className="eyebrow text-bronze">
+            <p className="eyebrow text-sand">
               {label[active]} · {t.product.notes}
             </p>
-            <p className="mt-3 text-sm text-ivory/55">{desc[active]}</p>
+            <p className="mt-3 text-sm text-cream/55">{desc[active]}</p>
             <ul className="mt-8 space-y-7">
               {product.notes[active].map((n, i) => (
                 <m.li
@@ -104,13 +104,13 @@ export function FragrancePyramid({ product }: { product: Product }) {
                   transition={{ delay: 0.08 * i + 0.1, duration: 0.6, ease: EASE.out }}
                 >
                   <p className="font-display text-4xl">{l(n.name)}</p>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-ivory/65">{l(n.description)}</p>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-cream/65">{l(n.description)}</p>
                 </m.li>
               ))}
             </ul>
           </m.div>
         </AnimatePresence>
-        <p className="mt-10 text-xs text-ivory/40">{t.product.pyramidHint}</p>
+        <p className="mt-10 text-xs text-cream/40">{t.product.pyramidHint}</p>
       </div>
     </div>
   );

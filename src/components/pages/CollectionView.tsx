@@ -15,20 +15,20 @@ export function CollectionView() {
   const { t } = useI18n();
   return (
     <>
-      <header className="grain relative bg-obsidian pb-16 pt-[calc(var(--header-h)+5rem)] text-ivory md:pb-24 md:pt-[calc(var(--header-h)+8rem)]">
+      <header className="velvet relative pb-16 pt-[calc(var(--header-h)+5rem)] text-cream md:pb-24 md:pt-[calc(var(--header-h)+8rem)]">
         <div className="container-x relative z-[2]">
           <Reveal>
-            <p className="eyebrow text-bronze">{t.collectionPage.eyebrow}</p>
+            <p className="eyebrow text-sand">{t.collectionPage.eyebrow}</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h1 className="font-display mt-5 text-[clamp(3rem,9vw,8rem)] leading-[0.92]">{t.collectionPage.title}</h1>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="mt-8 max-w-lg leading-relaxed text-ivory/65">{t.collectionPage.intro}</p>
+            <p className="mt-8 max-w-lg leading-relaxed text-cream/65">{t.collectionPage.intro}</p>
           </Reveal>
           <nav aria-label={t.collectionPage.title} className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
             {products.map((p) => (
-              <a key={p.id} href={`#${p.slug}`} className="eyebrow link-line text-ivory/70 hover:text-ivory">
+              <a key={p.id} href={`#${p.slug}`} className="eyebrow link-line text-cream/70 hover:text-cream">
                 {p.number} — {p.latinName}
               </a>
             ))}
@@ -55,13 +55,13 @@ function Chapter({ product: p, flip }: { product: Product; flip: boolean }) {
       ref={ref}
       id={p.slug}
       aria-labelledby={`${p.slug}-title`}
-      className="relative scroll-mt-16 overflow-hidden py-20 text-ivory md:py-32"
-      style={{ background: `linear-gradient(180deg, #101010 0%, ${p.packaging.bodyShade} 45%, #101010 100%)` }}
+      className="relative scroll-mt-16 overflow-hidden py-20 text-cream md:py-32"
+      style={{ background: `linear-gradient(180deg, #2e211b 0%, ${p.packaging.bodyShade} 45%, #2e211b 100%)` }}
     >
       <m.span
         aria-hidden
         style={{ y: numY }}
-        className={`font-display pointer-events-none absolute top-10 select-none text-[34vw] leading-none text-ivory/[.035] ${flip ? "start-[-4vw]" : "end-[-4vw]"}`}
+        className={`font-display pointer-events-none absolute top-10 select-none text-[34vw] leading-none text-cream/[.035] ${flip ? "start-[-4vw]" : "end-[-4vw]"}`}
       >
         {p.number}
       </m.span>
@@ -75,25 +75,25 @@ function Chapter({ product: p, flip }: { product: Product; flip: boolean }) {
         </m.div>
         <div className={`lg:col-span-4 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
           <Reveal>
-            <p className="eyebrow text-bronze">
+            <p className="eyebrow text-sand">
               N° {p.number} · {l(p.familyLabel)}
             </p>
             <h2 id={`${p.slug}-title`} className="font-display mt-5 text-[clamp(2.6rem,5vw,4.4rem)] leading-[1]">
               {l(p.name)}
             </h2>
-            <p className="font-display mt-4 text-xl italic text-ivory/70 rtl:not-italic">{l(p.tagline)}</p>
+            <p className="font-display mt-4 text-xl italic text-cream/70 rtl:not-italic">{l(p.tagline)}</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <dl className="mt-10 space-y-4 border-t border-ivory/10 pt-6 text-sm">
+            <dl className="mt-10 space-y-4 border-t border-cream/10 pt-6 text-sm">
               {(["top", "heart", "base"] as const).map((layer) => (
                 <div key={layer} className="flex gap-6">
-                  <dt className="eyebrow w-20 shrink-0 pt-0.5 text-ivory/45">{t.product[layer]}</dt>
-                  <dd className="text-ivory/85">{p.notes[layer].map((n) => l(n.name)).join(", ")}</dd>
+                  <dt className="eyebrow w-20 shrink-0 pt-0.5 text-cream/45">{t.product[layer]}</dt>
+                  <dd className="text-cream/85">{p.notes[layer].map((n) => l(n.name)).join(", ")}</dd>
                 </div>
               ))}
               <div className="flex gap-6">
-                <dt className="eyebrow w-20 shrink-0 pt-0.5 text-ivory/45">{t.product.character}</dt>
-                <dd className="text-ivory/85">{l(p.character)}</dd>
+                <dt className="eyebrow w-20 shrink-0 pt-0.5 text-cream/45">{t.product.character}</dt>
+                <dd className="text-cream/85">{l(p.character)}</dd>
               </div>
             </dl>
           </Reveal>

@@ -30,7 +30,7 @@ export function CareView({ topic }: { topic: CareTopic }) {
               <LocaleLink
                 href={`/care/${k}`}
                 aria-current={k === topic ? "page" : undefined}
-                className={`block min-h-11 px-4 py-3 text-sm transition-colors lg:px-0 ${k === topic ? "bg-obsidian text-ivory lg:bg-transparent lg:text-obsidian lg:underline lg:underline-offset-8" : "text-ash hover:text-obsidian"}`}
+                className={`block min-h-11 px-4 py-3 text-sm transition-colors lg:px-0 ${k === topic ? "bg-espresso text-cream lg:bg-transparent lg:text-espresso lg:underline lg:underline-offset-8" : "text-stone hover:text-espresso"}`}
               >
                 {label}
               </LocaleLink>
@@ -39,16 +39,16 @@ export function CareView({ topic }: { topic: CareTopic }) {
         </ul>
       </nav>
 
-      <article className="max-w-2xl leading-relaxed text-obsidian/80 lg:col-span-8 lg:col-start-5">
+      <article className="max-w-2xl leading-relaxed text-espresso/80 lg:col-span-8 lg:col-start-5">
         {topic === "shipping" && (
           <>
-            <h2 className="font-display text-4xl text-obsidian">{t.care.shippingTitle}</h2>
+            <h2 className="font-display text-4xl text-espresso">{t.care.shippingTitle}</h2>
             <p className="mt-6">{t.care.shippingBody}</p>
-            <h3 className="eyebrow mt-12 text-stone">{t.care.zones}</h3>
+            <h3 className="eyebrow mt-12 text-taupe">{t.care.zones}</h3>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-start text-sm">
                 <thead>
-                  <tr className="border-b border-obsidian/15 text-start">
+                  <tr className="border-b border-espresso/15 text-start">
                     <th className="py-3 pe-4 text-start font-medium" scope="col">{t.care.zones}</th>
                     <th className="py-3 pe-4 text-start font-medium" scope="col">{t.care.rate}</th>
                     <th className="py-3 text-start font-medium" scope="col">{t.care.estimate}</th>
@@ -56,10 +56,10 @@ export function CareView({ topic }: { topic: CareTopic }) {
                 </thead>
                 <tbody>
                   {shippingZones.map((z) => (
-                    <tr key={z.id} className="border-b border-obsidian/10">
+                    <tr key={z.id} className="border-b border-espresso/10">
                       <td className="py-3 pe-4">{l(z.name)}</td>
-                      <td className="py-3 pe-4 text-ash">{z.rate === null ? t.common.pending : formatMoney(z.rate, locale)}</td>
-                      <td className="py-3 text-ash">{z.estimate ? l(z.estimate) : t.common.pending}</td>
+                      <td className="py-3 pe-4 text-stone">{z.rate === null ? t.common.pending : formatMoney(z.rate, locale)}</td>
+                      <td className="py-3 text-stone">{z.estimate ? l(z.estimate) : t.common.pending}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -69,18 +69,18 @@ export function CareView({ topic }: { topic: CareTopic }) {
         )}
         {topic === "returns" && (
           <>
-            <h2 className="font-display text-4xl text-obsidian">{t.care.returnsTitle}</h2>
+            <h2 className="font-display text-4xl text-espresso">{t.care.returnsTitle}</h2>
             <p className="mt-6">{t.care.returnsBody}</p>
           </>
         )}
         {topic === "contact" && (
           <>
-            <h2 className="font-display text-4xl text-obsidian">{t.care.contactTitle}</h2>
+            <h2 className="font-display text-4xl text-espresso">{t.care.contactTitle}</h2>
             <p className="mt-6">{t.care.contactBody}</p>
             <div className="mt-10 space-y-4">
               {contact.email ? (
                 <p>
-                  <span className="eyebrow me-4 text-stone">{t.care.emailUs}</span>
+                  <span className="eyebrow me-4 text-taupe">{t.care.emailUs}</span>
                   <a href={`mailto:${contact.email}`} className="underline underline-offset-4">{contact.email}</a>
                 </p>
               ) : null}
@@ -89,17 +89,17 @@ export function CareView({ topic }: { topic: CareTopic }) {
                   <WhatsAppIcon className="size-4" /> {t.footer.whatsapp}
                 </a>
               ) : null}
-              {!contact.email && !wa && <p className="border-s-2 border-bronze/60 ps-4 text-sm text-ash">{t.care.notSet}</p>}
+              {!contact.email && !wa && <p className="border-s-2 border-sand/60 ps-4 text-sm text-stone">{t.care.notSet}</p>}
             </div>
           </>
         )}
         {topic === "faq" && (
           <>
-            <h2 className="font-display text-4xl text-obsidian">{t.care.faqTitle}</h2>
-            <dl className="mt-8 divide-y divide-obsidian/10 border-y border-obsidian/10">
+            <h2 className="font-display text-4xl text-espresso">{t.care.faqTitle}</h2>
+            <dl className="mt-8 divide-y divide-espresso/10 border-y border-espresso/10">
               {t.care.faq.map(([q, a]) => (
                 <div key={q} className="py-6">
-                  <dt className="font-display text-xl text-obsidian">{q}</dt>
+                  <dt className="font-display text-xl text-espresso">{q}</dt>
                   <dd className="mt-2 text-sm">{a}</dd>
                 </div>
               ))}
@@ -108,13 +108,13 @@ export function CareView({ topic }: { topic: CareTopic }) {
         )}
         {topic === "privacy" && (
           <>
-            <h2 className="font-display text-4xl text-obsidian">{t.care.privacyTitle}</h2>
+            <h2 className="font-display text-4xl text-espresso">{t.care.privacyTitle}</h2>
             <p className="mt-6">{t.care.privacyBody}</p>
           </>
         )}
         {topic === "terms" && (
           <>
-            <h2 className="font-display text-4xl text-obsidian">{t.care.termsTitle}</h2>
+            <h2 className="font-display text-4xl text-espresso">{t.care.termsTitle}</h2>
             <p className="mt-6">{t.care.termsBody}</p>
           </>
         )}

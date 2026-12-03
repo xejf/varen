@@ -39,20 +39,20 @@ export function Newsletter() {
   };
 
   return (
-    <section aria-labelledby="newsletter-title" className="bg-ivory-deep py-24 md:py-36">
+    <section aria-labelledby="newsletter-title" className="bg-linen py-24 md:py-36">
       <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
           <RevealLines lines={[t.newsletter.title]} className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02]" />
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-md leading-relaxed text-ash">{t.newsletter.body}</p>
+            <p className="mt-6 max-w-md leading-relaxed text-stone">{t.newsletter.body}</p>
           </Reveal>
         </div>
         <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.15}>
           <form onSubmit={submit} noValidate>
-            <label htmlFor="nl-email" className="eyebrow text-stone">
+            <label htmlFor="nl-email" className="eyebrow text-taupe">
               {t.newsletter.label}
             </label>
-            <div className="mt-4 flex items-center border-b border-obsidian/30 focus-within:border-obsidian">
+            <div className="mt-4 flex items-center border-b border-espresso/30 focus-within:border-espresso">
               <input
                 id="nl-email"
                 type="email"
@@ -67,7 +67,7 @@ export function Newsletter() {
                 placeholder={t.newsletter.placeholder}
                 aria-invalid={status === "invalid"}
                 aria-describedby="nl-msg"
-                className="min-h-14 w-0 min-w-0 flex-1 bg-transparent text-lg placeholder:text-stone focus:outline-none"
+                className="min-h-14 w-0 min-w-0 flex-1 bg-transparent text-lg placeholder:text-taupe focus:outline-none"
               />
               <button type="submit" disabled={status === "loading"} className="eyebrow inline-flex min-h-14 items-center gap-3 ps-4">
                 {t.newsletter.submit}
@@ -82,14 +82,14 @@ export function Newsletter() {
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className={`text-sm ${status === "success" ? "text-obsidian" : status === "not_configured" ? "text-espresso" : "text-[#8a2a1a]"}`}
+                    className={`text-sm ${status === "success" ? "text-espresso" : status === "not_configured" ? "text-umber" : "text-[#8a2a1a]"}`}
                   >
                     {message[status]}
                   </m.p>
                 )}
               </AnimatePresence>
             </div>
-            <p className="text-xs text-stone">
+            <p className="text-xs text-taupe">
               {t.newsletter.consent}{" "}
               <LocaleLink href="/care/privacy" className="underline underline-offset-4">
                 {t.footer.privacy}

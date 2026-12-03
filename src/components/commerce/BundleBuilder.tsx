@@ -2,7 +2,7 @@
 
 import { AnimatePresence, LayoutGroup, m } from "motion/react";
 import { useState } from "react";
-import { Jar } from "@/components/art/Jar";
+import { ProductStage, ProductThumb } from "@/components/art/ProductStage";
 import { Money } from "@/components/ui/Price";
 import { CloseIcon, PlusIcon } from "@/components/ui/Icons";
 import { EASE } from "@/components/motion/ease";
@@ -40,14 +40,14 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
   };
 
   const dark = tone === "dark";
-  const line = dark ? "border-ivory/15" : "border-obsidian/15";
-  const muted = dark ? "text-ivory/60" : "text-ash";
+  const line = dark ? "border-cream/15" : "border-espresso/15";
+  const muted = dark ? "text-cream/60" : "text-stone";
 
   return (
     <div>
       {/* bundle selector */}
       <LayoutGroup id={`bundles-${tone}`}>
-        <div role="radiogroup" aria-label={t.bundles.eyebrow} className={`grid gap-px border ${line} sm:grid-cols-3 ${dark ? "bg-ivory/15" : "bg-obsidian/15"}`}>
+        <div role="radiogroup" aria-label={t.bundles.eyebrow} className={`grid gap-px border ${line} sm:grid-cols-3 ${dark ? "bg-cream/15" : "bg-espresso/15"}`}>
           {bundles.map((b) => {
             const active = b.id === bundleId;
             return (
@@ -56,20 +56,20 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
                 role="radio"
                 aria-checked={active}
                 onClick={() => setBundleId(b.id)}
-                className={`relative px-6 py-6 text-start transition-colors duration-500 ${dark ? "bg-obsidian" : "bg-ivory"}`}
+                className={`relative px-6 py-6 text-start transition-colors duration-500 ${dark ? "bg-espresso" : "bg-cream"}`}
               >
                 {active && (
                   <m.span
                     layoutId={`bundle-active-${tone}`}
-                    className={`absolute inset-0 ${dark ? "bg-espresso" : "bg-ivory-deep"}`}
+                    className={`absolute inset-0 ${dark ? "bg-umber" : "bg-linen"}`}
                     transition={{ type: "spring", stiffness: 320, damping: 34 }}
                   />
                 )}
-                {active && <m.span layoutId={`bundle-rule-${tone}`} className="absolute inset-x-0 top-0 h-px bg-bronze" />}
+                {active && <m.span layoutId={`bundle-rule-${tone}`} className="absolute inset-x-0 top-0 h-px bg-sand" />}
                 <span className="relative block">
                   <span className="font-display block text-2xl">{l(b.name)}</span>
                   <span className={`mt-2 block text-sm ${muted}`}>{l(b.description)}</span>
-                  <Money amount={b.price.AED} className="eyebrow mt-4 block text-bronze" />
+                  <Money amount={b.price.AED} className="eyebrow mt-4 block text-sand" />
                 </span>
               </button>
             );
@@ -99,17 +99,17 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
                     onClick={() => add(p.id)}
                     disabled={disabled}
                     aria-label={fmt(t.bundles.addOne, { name: l(p.name) })}
-                    className={`group relative block w-full border text-start transition-all duration-500 ${count ? "border-bronze" : line} ${disabled && !count ? "opacity-50" : ""} ${disabled ? "cursor-default" : "hover:border-bronze/70"}`}
+                    className={`group relative block w-full border text-start transition-all duration-500 ${count ? "border-sand" : line} ${disabled && !count ? "opacity-50" : ""} ${disabled ? "cursor-default" : "hover:border-sand/70"}`}
                   >
-                    <span className="block aspect-square" style={{ background: `radial-gradient(80% 70% at 50% 40%, ${p.packaging.body}, #0e0c0b)` }}>
-                      <Jar packaging={p.packaging} label={p.latinName} className="mx-auto w-[78%] pt-[6%] transition-transform duration-700 group-hover:-translate-y-1" />
+                    <span className="block aspect-square overflow-hidden rounded-2xl">
+                      <ProductStage product={p} rounded={false} className="size-full transition-transform duration-700 group-hover:scale-[1.03]" />
                     </span>
                     <span className="block p-3">
                       <span className={`eyebrow block ${muted}`}>N° {p.number}</span>
                       <span className="font-display mt-1 block text-base leading-tight">{l(p.name)}</span>
                     </span>
                     {!disabled && (
-                      <span className="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-ivory text-obsidian opacity-0 transition-opacity group-hover:opacity-100">
+                      <span className="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-cream text-espresso opacity-0 transition-opacity group-hover:opacity-100">
                         <PlusIcon className="size-3.5" />
                       </span>
                     )}
@@ -119,7 +119,7 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
                           exit={{ scale: 0 }}
-                          className="absolute start-2 top-2 grid size-7 place-items-center rounded-full bg-bronze text-xs text-obsidian"
+                          className="absolute start-2 top-2 grid size-7 place-items-center rounded-full bg-sand text-xs text-espresso"
                         >
                           ×{count}
                         </m.span>
@@ -160,9 +160,7 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
                           transition={{ duration: 0.4, ease: EASE.out }}
                           className="flex flex-1 items-center gap-3"
                         >
-                          <span className="size-10 shrink-0" style={{ background: p.packaging.body }}>
-                            <Jar packaging={p.packaging} label={p.latinName} className="w-full" />
-                          </span>
+                          <ProductThumb product={p} className="size-10 shrink-0" />
                           <span className="flex-1 text-sm">{l(p.name)}</span>
                           {!bundle.fixed && (
                             <button

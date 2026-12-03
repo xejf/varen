@@ -4,20 +4,24 @@
  * VAREN design tokens — see DESIGN.md
  * ------------------------------------------------------------------ */
 @theme {
-  --color-obsidian: #101010;
-  --color-ivory: #f4f0e8;
-  --color-bronze: #b69a70;
-  --color-espresso: #261c17;
-  --color-stone: #a29d94;
+  /* Cream · Stone · Espresso */
+  --color-espresso: #2e211b; /* dark espresso — text, primary buttons */
+  --color-cream: #f4efe7; /* warm cream — page */
+  --color-sand: #cdb79a; /* warm sand — accents on dark */
+  --color-umber: #4a342a; /* umber — secondary dark */
+  --color-taupe: #a89a8b; /* muted labels on dark */
 
   /* derived tones */
-  --color-ink: #0a0a0a;
-  --color-ivory-deep: #ebe5d9;
-  --color-parchment: #e2dbcd;
-  --color-bronze-light: #d2bc96;
-  --color-bronze-deep: #8a7150;
-  --color-smoke: #1a1816;
-  --color-ash: #6f6a62;
+  --color-espresso-ink: #1c1411;
+  --color-linen: #ebe3d7; /* card / panel on cream */
+  --color-linen-deep: #ddd2c2;
+  --color-sand-light: #e8dbc6;
+  --color-bronze: #7a5c42; /* accent text on cream (5.3:1) */
+  --color-umber-deep: #33241e;
+  --color-stone: #6b6057; /* muted text on cream (5.4:1) */
+  --color-card: #f9f6f0; /* raised card surface */
+
+  --radius-card: 1.25rem;
 
   --font-serif: var(--font-display), var(--font-display-ar), "Times New Roman", serif;
   --font-sans: var(--font-body), var(--font-body-ar), ui-sans-serif, system-ui, sans-serif;
@@ -32,6 +36,8 @@
 :root {
   color-scheme: light;
   --header-h: 4.5rem;
+  /* height of the iOS-style tab bar on phones (0 on desktop) */
+  --tabbar-h: calc(3.5rem + env(safe-area-inset-bottom));
 }
 
 html {
@@ -54,12 +60,14 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-obsidian);
+  background: var(--color-cream);
+  color: var(--color-espresso);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  /* leave room for the phone tab bar */
+  padding-bottom: var(--tabbar-h);
 }
 
 /* Arabic: swap the display + body stacks so Arabic glyphs get first-class faces */
@@ -73,12 +81,12 @@ html[lang="ar"] body {
 }
 
 ::selection {
-  background: var(--color-bronze);
-  color: var(--color-obsidian);
+  background: var(--color-sand);
+  color: var(--color-espresso);
 }
 
 :focus-visible {
-  outline: 1px solid var(--color-bronze);
+  outline: 1px solid var(--color-sand);
   outline-offset: 3px;
 }
 
@@ -124,10 +132,10 @@ html[lang="ar"] body {
   text-wrap: pretty;
 }
 
-/* thin bronze rule */
+/* thin silver rule */
 @utility hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-bronze) 20%, var(--color-bronze) 80%, transparent);
+  background: linear-gradient(90deg, transparent, var(--color-sand) 20%, var(--color-sand) 80%, transparent);
   opacity: 0.6;
 }
 
@@ -147,10 +155,66 @@ html[lang="ar"] body {
   }
 }
 
-/* soft paper texture for ivory sections */
+/* soft paper texture for cream sections */
 @utility paper {
-  background-color: var(--color-ivory);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .15  0 0 0 0 .11  0 0 0 0 .09  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18  0 0 0 0 .13  0 0 0 0 .09  0 0 0 .04 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+}
+
+/* Velvet — deep espresso pile with a soft directional sheen
+   and a fine fibre texture. Use on dark sections instead of flat navy. */
+@utility velvet {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-espresso);
+  background-image:
+    radial-gradient(120% 80% at 18% 0%, rgb(120 84 62 / 0.45), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgb(18 12 10 / 0.85), transparent 60%),
+    radial-gradient(60% 50% at 70% 35%, rgb(92 62 46 / 0.4), transparent 70%),
+    linear-gradient(160deg, #4a342a 0%, #2e211b 45%, #1c1411 100%);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.22;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='1.6 .9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+  }
+}
+
+/* Lighter velvet for secondary dark surfaces */
+@utility velvet-royal {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-umber);
+  background-image:
+    radial-gradient(100% 70% at 85% 0%, rgb(150 110 80 / 0.4), transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, rgb(28 20 17 / 0.8), transparent 65%),
+    linear-gradient(200deg, #5a4034 0%, #4a342a 50%, #33241e 100%);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.2;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='1.6 .9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+  }
+}
+
+/* Apple-style frosted bar (used only for app chrome: tab bar, sheets) */
+@utility chrome-glass {
+  background: rgb(244 239 231 / 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+@utility chrome-glass-dark {
+  background: rgb(46 33 27 / 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
 }
 
 /* Buttons ------------------------------------------------------------ */
@@ -161,10 +225,10 @@ html[lang="ar"] body {
   gap: 0.75rem;
   min-height: 3.25rem;
   padding-inline: 2rem;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  border-radius: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   transition:
     background-color 0.5s var(--ease-apple),
     color 0.5s var(--ease-apple),
@@ -172,7 +236,7 @@ html[lang="ar"] body {
     transform 0.5s var(--ease-apple);
   user-select: none;
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   &:disabled {
     opacity: 0.4;
@@ -180,44 +244,44 @@ html[lang="ar"] body {
   }
   :lang(ar) & {
     letter-spacing: 0;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
 @utility btn-solid-light {
-  background: var(--color-ivory);
-  color: var(--color-obsidian);
-  border: 1px solid var(--color-ivory);
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  border: 1px solid var(--color-cream);
   &:hover:not(:disabled) {
-    background: var(--color-bronze-light);
-    border-color: var(--color-bronze-light);
+    background: var(--color-sand-light);
+    border-color: var(--color-sand-light);
   }
 }
 
 @utility btn-solid-dark {
-  background: var(--color-obsidian);
-  color: var(--color-ivory);
-  border: 1px solid var(--color-obsidian);
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  border: 1px solid var(--color-espresso);
   &:hover:not(:disabled) {
-    background: var(--color-espresso);
-    border-color: var(--color-espresso);
+    background: var(--color-umber);
+    border-color: var(--color-umber);
   }
 }
 
 @utility btn-ghost-light {
-  color: var(--color-ivory);
-  border: 1px solid rgb(244 240 232 / 0.35);
+  color: var(--color-cream);
+  border: 1px solid rgb(244 239 231 / 0.35);
   &:hover:not(:disabled) {
-    border-color: var(--color-ivory);
-    background: rgb(244 240 232 / 0.06);
+    border-color: var(--color-cream);
+    background: rgb(244 239 231 / 0.08);
   }
 }
 
 @utility btn-ghost-dark {
-  color: var(--color-obsidian);
-  border: 1px solid rgb(16 16 16 / 0.25);
+  color: var(--color-espresso);
+  border: 1px solid rgb(46 33 27 / 0.25);
   &:hover:not(:disabled) {
-    border-color: var(--color-obsidian);
+    border-color: var(--color-espresso);
   }
 }
 
@@ -319,4 +383,36 @@ html[lang="ar"] body {
     transform: scaleY(0);
     transform-origin: bottom;
   }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --tabbar-h: 0px;
+  }
+}
+
+/* Warm window light falling across cream surfaces (decorative). */
+@utility sunlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(115deg, transparent 0 38%, rgb(120 90 60 / 0.04) 38% 44%, transparent 44% 52%, rgb(120 90 60 / 0.035) 52% 57%, transparent 57%),
+      radial-gradient(60% 50% at 85% 0%, rgb(255 246 230 / 0.9), transparent 70%);
+  }
+}
+
+/* Raised card, as in the collection mockup */
+@utility card {
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 1px 2px rgb(46 33 27 / 0.06),
+    0 12px 32px -12px rgb(46 33 27 / 0.18);
 }

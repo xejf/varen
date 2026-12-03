@@ -17,9 +17,8 @@ import { fmt } from "@/lib/i18n";
 export function Header() {
   const { t, locale } = useI18n();
   const pathname = usePathname();
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   // Pages that open on a dark, full-bleed visual get the overlay header.
-  const darkPage = isHome || ["/scent-finder", "/story", "/collection"].some((r) => pathname.startsWith(`/${locale}${r}`));
+  const darkPage = ["/scent-finder", "/story", "/collection"].some((r) => pathname.startsWith(`/${locale}${r}`));
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -50,12 +49,12 @@ export function Header() {
     { href: "/story", label: t.nav.story },
   ];
 
-  const color = dark ? "text-ivory" : "text-obsidian";
+  const color = dark ? "text-cream" : "text-espresso";
   const bg = overlay
     ? "bg-transparent"
     : dark
-      ? "bg-obsidian/95 border-b border-ivory/10"
-      : "bg-ivory/95 border-b border-obsidian/10";
+      ? "chrome-glass-dark border-b border-cream/10"
+      : "chrome-glass border-b border-espresso/10";
 
   return (
     <>
@@ -88,7 +87,7 @@ export function Header() {
                     <LocaleLink
                       href={n.href}
                       aria-current={pathname.startsWith(`/${locale}${n.href}`) ? "page" : undefined}
-                      className="eyebrow link-line py-2"
+                      className="font-display link-line py-2 text-[17px]"
                     >
                       {n.label}
                     </LocaleLink>
@@ -127,13 +126,13 @@ export function Header() {
               className="relative hidden size-11 place-items-center opacity-90 transition-opacity hover:opacity-100 md:grid"
             >
               <HeartIcon className="size-[20px]" />
-              {wishCount > 0 && <span className="absolute end-2 top-2.5 size-1.5 rounded-full bg-bronze" aria-hidden />}
+              {wishCount > 0 && <span className="absolute end-2 top-2.5 size-1.5 rounded-full bg-sand" aria-hidden />}
             </LocaleLink>
             <button
               type="button"
               onClick={cart.open}
               aria-label={fmt(t.cart.open, { n: count })}
-              className="relative -me-2 grid size-11 place-items-center"
+              className="relative -me-2 hidden size-11 place-items-center lg:grid"
             >
               <BagIcon className="size-[22px]" />
               <AnimatePresence>
@@ -144,7 +143,7 @@ export function Header() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 500, damping: 28 }}
-                    className="absolute end-0.5 top-1 grid min-w-[18px] place-items-center rounded-full bg-bronze px-1 text-[10px] font-medium leading-[18px] text-obsidian"
+                    className="absolute end-0.5 top-1 grid min-w-[18px] place-items-center rounded-full bg-sand px-1 text-[10px] font-medium leading-[18px] text-espresso"
                     aria-hidden
                   >
                     {count}
@@ -192,7 +191,7 @@ function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) {
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.menu}
-          className="fixed inset-0 z-40 flex flex-col bg-obsidian pt-[var(--header-h)] text-ivory lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-espresso pt-[var(--header-h)] text-cream lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35 } }}
@@ -211,7 +210,7 @@ function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) {
                   variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE.out } } }}
                 >
                   <LocaleLink href={n.href} className="flex items-baseline gap-4 py-2" onClick={ui.closeMenu}>
-                    <span className="eyebrow text-bronze">0{i + 1}</span>
+                    <span className="eyebrow text-sand">0{i + 1}</span>
                     <span className="font-display text-[2.6rem] leading-[1.1]">{n.label}</span>
                   </LocaleLink>
                 </m.li>
@@ -226,13 +225,13 @@ function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) {
               <ul className="grid grid-cols-2 gap-y-4">
                 {secondary.map((s) => (
                   <li key={s.href}>
-                    <LocaleLink href={s.href} onClick={ui.closeMenu} className="text-sm text-ivory/75">
+                    <LocaleLink href={s.href} onClick={ui.closeMenu} className="text-sm text-cream/75">
                       {s.label}
                     </LocaleLink>
                   </li>
                 ))}
               </ul>
-              <LanguageSwitch className="eyebrow inline-flex min-h-11 items-center border border-ivory/25 px-5" />
+              <LanguageSwitch className="eyebrow inline-flex min-h-11 items-center border border-cream/25 px-5" />
             </m.div>
           </nav>
         </m.div>

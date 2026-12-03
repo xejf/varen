@@ -63,3 +63,41 @@ export const WhatsAppIcon = ({ className }: P) => (
     <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.8.82-3-.2-.31a8.2 8.2 0 1 1 6.96 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.04 0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z" />
   </svg>
 );
+export const HomeIcon = ({ className, strokeWidth }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base(strokeWidth)}>
+    <path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4v-9.5Z" />
+  </svg>
+);
+export const GridIcon = ({ className, strokeWidth }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base(strokeWidth)}>
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+  </svg>
+);
+/** Four-point sparkle — the scent finder. */
+export const SparkIcon = ({ className, strokeWidth }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base(strokeWidth)}>
+    <path d="M12 3.5c.6 4.4 2.6 6.9 7.5 8.5-4.9 1.6-6.9 4.1-7.5 8.5-.6-4.4-2.6-6.9-7.5-8.5 4.9-1.6 6.9-4.1 7.5-8.5Z" />
+  </svg>
+);
+export const DropIcon = ({ className, strokeWidth }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base(strokeWidth)}>
+    <path d="M12 3.5c3.2 4.2 5.5 7.4 5.5 10.3a5.5 5.5 0 0 1-11 0c0-2.9 2.3-6.1 5.5-10.3Z" />
+  </svg>
+);
+export const WavesIcon = ({ className, strokeWidth }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base(strokeWidth)}>
+    <path d="M7 20c-1.6-2 1.6-4-0-6s1.6-4 0-6 1.6-4 0-4" />
+    <path d="M12 20c-1.6-2 1.6-4 0-6s1.6-4 0-6 1.6-4 0-4" />
+    <path d="M17 20c-1.6-2 1.6-4 0-6s1.6-4 0-6 1.6-4 0-4" />
+  </svg>
+);
+export const LayersIcon = ({ className, strokeWidth }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base(strokeWidth)}>
+    <path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" />
+    <path d="m3.5 12.5 8.5 4.5 8.5-4.5" />
+    <path d="m3.5 16.5 8.5 4.5 8.5-4.5" />
+  </svg>
+);

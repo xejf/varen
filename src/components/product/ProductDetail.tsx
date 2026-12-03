@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { ProductStage, type StageView } from "@/components/art/ProductStage";
 import { QtyStepper } from "@/components/commerce/QtyStepper";
 import { Price } from "@/components/ui/Price";
-import { HeartIcon, PlusIcon, MinusIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowIcon, HeartIcon, PlusIcon, MinusIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { NoteSwatch } from "@/components/product/NoteSwatch";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { EASE } from "@/components/motion/ease";
 import { useI18n } from "@/lib/i18n/provider";
@@ -56,32 +57,39 @@ export function ProductDetail({ product: p }: { product: Product }) {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
             <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE.out }}>
-              <p className="eyebrow text-stone">
-                N° {p.number} · {l(p.familyLabel)}
-              </p>
-              <h1 className="font-display mt-4 text-[clamp(2.6rem,5vw,4.2rem)] leading-[1]">{l(p.name)}</h1>
-              {locale === "ar" && <p className="eyebrow mt-3 text-stone" lang="en">{p.latinName}</p>}
-              <p className="font-display mt-4 text-xl italic text-ash rtl:not-italic">{l(p.tagline)}</p>
-              <Price price={p.price} className="mt-6 block text-xl" />
-              <p className="mt-6 max-w-lg leading-relaxed text-obsidian/80">{l(p.description)}</p>
+              <p className="font-display text-2xl" dir="ltr">N°{p.number}</p>
+              <h1 className="font-display mt-1 text-[clamp(2.5rem,4.6vw,3.9rem)] leading-[1] font-medium uppercase tracking-[0.01em] rtl:normal-case">{l(p.name)}</h1>
+              {locale === "ar" && <p className="eyebrow mt-3 text-taupe" lang="en">{p.latinName}</p>}
+              <p className="mt-3 text-xl text-espresso/85">{t.product.bodyCream}</p>
+              <span aria-hidden className="mt-6 block h-px w-16 bg-espresso/30" />
+              <p className="font-display mt-6 text-xl italic text-stone rtl:not-italic">{l(p.tagline)}</p>
+              <p className="mt-4 max-w-lg leading-relaxed text-espresso/80">{l(p.description)}</p>
 
-              <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-obsidian/10 py-6 text-sm">
+              <h2 className="mt-8 text-lg">{t.product.scentNotes}</h2>
+              <div className="mt-4 flex flex-wrap gap-4">
+                {[p.notes.top[0], p.notes.heart[0], p.notes.base[0]].filter(Boolean).map((n) => (
+                  <NoteSwatch key={n.id} id={n.id} label={l(n.name)} size="lg" />
+                ))}
+              </div>
+              <Price price={p.price} className="mt-8 block text-2xl" />
+
+              <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-espresso/10 py-6 text-sm">
                 <div>
-                  <dt className="eyebrow text-stone">{t.product.character}</dt>
+                  <dt className="eyebrow text-taupe">{t.product.character}</dt>
                   <dd className="mt-2">{l(p.character)}</dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-stone">{t.product.packaging}</dt>
+                  <dt className="eyebrow text-taupe">{t.product.packaging}</dt>
                   <dd className="mt-2">{l(p.packaging.description)}</dd>
                 </div>
               </dl>
 
               <div ref={buyRef} className="mt-8 space-y-5">
                 <fieldset>
-                  <legend className="eyebrow text-stone">{t.product.size}</legend>
+                  <legend className="eyebrow text-taupe">{t.product.size}</legend>
                   <div className="mt-3 flex gap-2">
                     {p.variants.map((v) => (
-                      <span key={v.id} aria-current="true" className="inline-flex min-h-11 items-center border border-obsidian px-5 text-sm">
+                      <span key={v.id} aria-current="true" className="inline-flex min-h-11 items-center rounded-full border border-espresso px-5 text-sm">
                         {l(v.label)}
                       </span>
                     ))}
@@ -90,17 +98,18 @@ export function ProductDetail({ product: p }: { product: Product }) {
 
                 <div className="flex gap-3">
                   <QtyStepper value={qty} onChange={setQty} />
-                  <button type="button" onClick={() => add()} className="btn btn-solid-dark flex-1">
+                  <button type="button" onClick={() => add()} className="btn btn-solid-dark group flex-1 justify-between px-6">
                     {t.product.addToBag}
+                    <ArrowIcon className="size-4 transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </button>
                   <button
                     type="button"
                     onClick={() => wishlist.toggle(p.id)}
                     aria-pressed={saved}
                     aria-label={saved ? t.product.wishlistRemove : t.product.wishlistAdd}
-                    className="grid size-[3.25rem] shrink-0 place-items-center border border-obsidian/20 transition-colors hover:border-obsidian"
+                    className="grid size-[3.25rem] shrink-0 place-items-center rounded-[0.875rem] border border-espresso/20 transition-colors hover:border-espresso"
                   >
-                    <HeartIcon filled={saved} className={`size-5 ${saved ? "text-bronze-deep" : ""}`} />
+                    <HeartIcon filled={saved} className={`size-5 ${saved ? "text-bronze" : ""}`} />
                   </button>
                 </div>
 
@@ -116,23 +125,28 @@ export function ProductDetail({ product: p }: { product: Product }) {
                     {t.product.buyNow}
                   </button>
                 ) : (
-                  <p className="text-xs text-ash">{t.product.buyNowPending}</p>
+                  <p className="text-xs text-stone">{t.product.buyNowPending}</p>
                 )}
+
+                <LocaleLink href="/collection" className="link-line inline-flex items-center gap-2 text-sm">
+                  {t.product.explore}
+                  <ArrowIcon className="size-3.5 -rotate-45 rtl:rotate-45" />
+                </LocaleLink>
               </div>
 
-              <p className="mt-6 border-s-2 border-bronze/60 ps-4 text-xs leading-relaxed text-ash">
-                <span className="eyebrow mb-1.5 block text-bronze-deep">{t.product.concept}</span>
+              <p className="mt-6 border-s-2 border-sand/60 ps-4 text-xs leading-relaxed text-stone">
+                <span className="eyebrow mb-1.5 block text-bronze">{t.product.concept}</span>
                 {t.product.conceptNote}
               </p>
 
-              <div className="mt-8 border-t border-obsidian/10">
+              <div className="mt-8 border-t border-espresso/10">
                 <Accordion title={t.product.howTo} defaultOpen>
                   {t.product.howToBody}
                 </Accordion>
                 <Accordion title={t.product.ingredients}>
                   {p.ingredients ? p.ingredients.join(", ") : (
                     <>
-                      <span className="eyebrow mb-2 block text-bronze-deep">{t.product.pending}</span>
+                      <span className="eyebrow mb-2 block text-bronze">{t.product.pending}</span>
                       {t.product.ingredientsPending}
                     </>
                   )}
@@ -157,7 +171,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
               </div>
 
               {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-ash hover:text-obsidian">
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-stone hover:text-espresso">
                   <WhatsAppIcon className="size-4" /> {t.checkout.whatsapp}
                 </a>
               )}
@@ -174,12 +188,12 @@ export function ProductDetail({ product: p }: { product: Product }) {
             animate={{ y: 0 }}
             exit={{ y: "110%" }}
             transition={{ type: "spring", stiffness: 300, damping: 34 }}
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-obsidian/10 bg-ivory/97 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-10px_40px_rgba(0,0,0,.08)] lg:hidden"
+            className="chrome-glass fixed inset-x-0 bottom-[var(--tabbar-h)] z-40 border-t border-espresso/10 px-4 pb-3 pt-3 shadow-[0_-10px_40px_rgba(46,33,27,.08)] lg:hidden"
           >
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
                 <p className="font-display truncate text-lg leading-tight">{l(p.name)}</p>
-                <Price price={p.price} className="text-xs text-ash" />
+                <Price price={p.price} className="text-xs text-stone" />
               </div>
               <button type="button" onClick={() => add(1)} className="btn btn-solid-dark min-h-12 px-6">
                 {t.product.addToBag}
@@ -223,10 +237,10 @@ function Gallery({ product: p }: { product: Product }) {
         </div>
         <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2" aria-hidden>
           {VIEWS.map((v, i) => (
-            <span key={v} className={`h-px transition-all duration-500 ${i === index ? "w-8 bg-ivory" : "w-4 bg-ivory/40"}`} />
+            <span key={v} className={`h-[2px] rounded-full transition-all duration-500 ${i === index ? "w-8 bg-espresso" : "w-4 bg-espresso/25"}`} />
           ))}
         </div>
-        <span className="eyebrow absolute end-5 top-4 text-ivory/60">{t.common.concept}</span>
+        <span className="eyebrow absolute end-5 top-4 text-stone">{t.common.concept}</span>
       </div>
 
       {/* desktop: editorial stack */}
@@ -246,7 +260,7 @@ function Gallery({ product: p }: { product: Product }) {
               className={i === 0 ? "aspect-[6/5]" : i === 3 ? "aspect-[16/9]" : "aspect-[4/5]"}
               title={`${name} — ${t.common.concept}`}
             />
-            {i === 0 && <figcaption className="eyebrow mt-3 text-end text-stone">{t.common.concept}</figcaption>}
+            {i === 0 && <figcaption className="eyebrow mt-3 text-end text-taupe">{t.common.concept}</figcaption>}
           </m.figure>
         ))}
       </div>
@@ -257,7 +271,7 @@ function Gallery({ product: p }: { product: Product }) {
 function Accordion({ title, children, defaultOpen = false }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border-b border-obsidian/10">
+    <div className="border-b border-espresso/10">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-14 w-full items-center justify-between text-start">
         <span className="eyebrow">{title}</span>
         {open ? <MinusIcon className="size-4" /> : <PlusIcon className="size-4" />}
@@ -271,7 +285,7 @@ function Accordion({ title, children, defaultOpen = false }: { title: string; ch
             transition={{ duration: 0.5, ease: EASE.out }}
             className="overflow-hidden"
           >
-            <div className="pb-6 text-sm leading-relaxed text-obsidian/75">{children}</div>
+            <div className="pb-6 text-sm leading-relaxed text-espresso/75">{children}</div>
           </m.div>
         )}
       </AnimatePresence>
