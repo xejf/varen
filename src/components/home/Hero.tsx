@@ -2,30 +2,25 @@
 
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { PhotoSlot } from "@/components/art/PhotoSlot";
+import { HeroLineup } from "@/components/home/HeroLineup";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { EASE } from "@/components/motion/ease";
 import { useI18n } from "@/lib/i18n/provider";
-import { getEditorialPhoto } from "@/lib/data/assets";
 
 /**
- * Apple-style campaign opening: centred type on navy velvet, then one large
- * photograph that rises and settles as you scroll (scroll-linked, never
- * hijacked).
+ * Apple-style campaign opening: centred type on cream, then the four jars
+ * rising into place one by one and drifting at different depths on scroll
+ * (scroll-linked, never hijacked).
  */
 export function Hero() {
-  const { t, l } = useI18n();
+  const { t } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
-  const photoScale = useTransform(scrollYProgress, [0, 0.6], [1, reduce ? 1 : 1.04]);
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-6%"]);
   const textY = useTransform(scrollYProgress, [0, 0.5], ["0%", reduce ? "0%" : "-40%"]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
-  const photo = getEditorialPhoto("hero-campaign");
-  const mobile = getEditorialPhoto("hero-mobile");
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="paper sunlight overflow-hidden text-espresso">
@@ -69,37 +64,17 @@ export function Hero() {
           </m.div>
         </m.div>
 
-        <m.div
-          style={{ scale: photoScale, y: photoY }}
-          className="mt-14 w-full max-w-6xl pb-10 md:mt-20 md:pb-16"
-        >
-          <PhotoSlot
-            src={mobile?.src}
-            alt={mobile ? l(mobile.alt) : t.hero.caption}
-            shot="Hero · Campaign"
-            mark="VAREN"
-            priority
-            sizes="100vw"
-            className="aspect-[6/7] w-full shadow-[0_30px_80px_-40px_rgba(46,33,27,.45)] ring-1 ring-espresso/10 sm:hidden"
-          />
-          <PhotoSlot
-            src={photo?.src}
-            alt={photo ? l(photo.alt) : t.hero.caption}
-            shot="Hero · Campaign"
-            mark="VAREN"
-            priority
-            sizes="(min-width: 1152px) 1152px, 100vw"
-            className="hidden aspect-[24/7] w-full shadow-[0_30px_80px_-40px_rgba(46,33,27,.45)] ring-1 ring-espresso/10 sm:block"
-          />
+        <div className="mt-14 w-full max-w-6xl pb-10 md:mt-20 md:pb-16">
+          <HeroLineup progress={scrollYProgress} />
           <m.p
             className="eyebrow mt-5 text-taupe"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 1.6 }}
+            transition={{ duration: 1.2, delay: 2.2 }}
           >
             {t.hero.caption}
           </m.p>
-        </m.div>
+        </div>
       </div>
     </section>
   );
