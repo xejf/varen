@@ -37,6 +37,7 @@ export function ProductStage({
       mark={view === "texture" ? undefined : product.number}
       sub={view === "front" || view === "arch" ? product.latinName : undefined}
       className={className}
+      focus={view === "front" ? "32% 50%" : undefined}
       priority={priority}
       rounded={rounded}
     />
@@ -54,6 +55,7 @@ export function ProductThumb({ product, className }: { product: Product; classNa
       markColor={product.packaging.body}
       mark={product.number}
       className={className}
+      focus="32% 50%"
       sizes="120px"
       compact
     />

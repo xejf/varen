@@ -35,7 +35,7 @@ export function ProductCard({
   const keyNotes = [p.notes.top[0], p.notes.heart[0], p.notes.base[0]].filter(Boolean);
 
   return (
-    <article className="card group flex h-full flex-col overflow-hidden">
+    <article className="card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(.16,1,.3,1)] [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:shadow-[0_30px_60px_-28px_rgba(46,33,27,.35)]">
       <div className={`relative overflow-hidden ${aspect}`}>
         <LocaleLink href={`/product/${p.slug}`} aria-label={fmt(t.product.view, { name })} className="absolute inset-0 block">
           <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
@@ -59,10 +59,8 @@ export function ProductCard({
             {name}
           </LocaleLink>
         </h3>
-        <p className="eyebrow mt-2 text-bronze">
-          N° {p.number} · {l(p.familyLabel)}
-        </p>
-        <p className="mt-3 text-[15px] leading-relaxed text-stone">{l(p.tagline)}</p>
+        <p className="eyebrow mt-2 leading-relaxed text-stone">{l(p.inspiration)}</p>
+        <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-espresso/80">{l(p.description)}</p>
 
         <div className="mt-5 flex items-start gap-4 border-t border-espresso/10 pt-4">
           <span className="pt-4 text-xs text-stone">{t.collection.notes}</span>

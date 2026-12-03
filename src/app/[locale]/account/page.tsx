@@ -19,7 +19,7 @@ export default async function Page({ params }: PageProps<"/[locale]/account">) {
   const loginUrl = commerce.customerLoginUrl();
   return (
     <>
-      <PageHeader eyebrow="VAREN" title={t.account.title} intro={t.account.intro} />
+      <PageHeader eyebrow="VAREN" title={t.account.title} intro={t.account.intro} image="shop-banner" />
       <div className="paper pb-28">
         <div className="container-x">
           <AccountView accountsEnabled={!!loginUrl} loginUrl={loginUrl} />

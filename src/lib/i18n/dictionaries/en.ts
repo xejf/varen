@@ -31,7 +31,7 @@ const en = {
     primary: "Discover the Collection",
     secondary: "Find Your Signature",
     scroll: "Scroll",
-    caption: "Sovereign · Fragrance Body Cream · 200 ml",
+    caption: "Collection I · Four fragrance body creams · 200 ml",
   },
   collection: {
     eyebrow: "The Signature Collection",

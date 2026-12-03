@@ -14,7 +14,7 @@ export default async function Page({ params }: PageProps<"/[locale]/bundles">) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHeader eyebrow={t.bundles.eyebrow} title={t.bundles.title} intro={t.bundles.intro} />
+      <PageHeader eyebrow={t.bundles.eyebrow} title={t.bundles.title} intro={t.bundles.intro} image="ingredients-banner" />
       <div className="paper pb-28">
         <div className="container-x">
           <BundlesView />

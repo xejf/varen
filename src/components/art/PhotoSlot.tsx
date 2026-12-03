@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RevealImage } from "./RevealImage";
 
 /**
  * A reserved place for campaign photography.
@@ -22,6 +23,8 @@ export function PhotoSlot({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   rounded = true,
   compact = false,
+  immediate = false,
+  focus,
 }: {
   /** Real photograph, if one exists. */
   src?: string | null;
@@ -43,13 +46,21 @@ export function PhotoSlot({
   rounded?: boolean;
   /** Thumbnail mode: no corners, no captions. */
   compact?: boolean;
+  /** Play the reveal on load instead of on scroll (above-the-fold images). */
+  immediate?: boolean;
+  /** Object-position for the photograph (keeps the jar in frame when cropped). */
+  focus?: string;
 }) {
   const radius = rounded ? (compact ? "rounded-xl" : "rounded-[var(--radius-card)]") : "";
 
   if (src) {
     return (
-      <div className={`relative overflow-hidden bg-espresso ${radius} ${className ?? ""}`}>
-        <Image src={src} alt={alt ?? ""} fill priority={priority} sizes={sizes} className="object-cover" />
+      <div className={`relative overflow-hidden bg-linen ${radius} ${className ?? ""}`}>
+        {compact ? (
+          <Image src={src} alt={alt ?? ""} fill sizes={sizes} className="object-cover" style={focus ? { objectPosition: focus } : undefined} />
+        ) : (
+          <RevealImage src={src} alt={alt ?? ""} priority={priority} sizes={sizes} immediate={immediate || priority} focus={focus} />
+        )}
       </div>
     );
   }

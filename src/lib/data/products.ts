@@ -53,6 +53,8 @@ export type Product = {
   families: { id: FamilyId; weight: number }[];
   character: Localized;
   tagline: Localized;
+  /** Short scent-direction line shown under the name (no other brand names). */
+  inspiration: Localized;
   description: Localized;
   notes: { top: Note[]; heart: Note[]; base: Note[] };
   packaging: Packaging;
@@ -103,6 +105,7 @@ const NOTES = {
   iris: n("iris", "Iris", "السوسن", "Powdery, cool iris — refined and a little austere.", "سوسنٌ بودريّ بارد — راقٍ وهادئ."),
   spices: n("spices", "Spices", "التوابل", "A soft blend of warm spices, dry and glowing.", "مزيجٌ ناعم من التوابل الدافئة، جافٌّ ومتوهّج."),
   chestnut: n("chestnut", "Chestnut", "الكستناء", "Roasted chestnut, nutty, sweet and smooth.", "كستناء محمّصة، جوزيّة حلوة وناعمة."),
+  tonka: n("tonka", "Tonka Bean", "حبوب التونكا", "Warm, almond-like sweetness with a soft smoky edge.", "حلاوة دافئة تشبه اللوز بلمسة مدخّنة ناعمة."),
   greenTea: n("green-tea", "Green Tea", "الشاي الأخضر", "Fresh green tea leaves, airy and calm.", "أوراق شاي أخضر منعشة، خفيفة وهادئة."),
 } as const;
 
@@ -124,9 +127,10 @@ export const products: Product[] = [
     ],
     character: { en: "Bold, fresh, assured.", ar: "جريء، منعش، واثق." },
     tagline: { en: "Fresh fruit, smoked woods, full presence.", ar: "فاكهة منعشة، أخشاب مدخّنة، حضورٌ كامل." },
+    inspiration: { en: "Inspired by a fresh fruity-woody icon", ar: "مستوحى من عطر فاكهي خشبي منعش شهير" },
     description: {
-      en: "A luxurious body cream with a fresh, strong character — bright bergamot and pineapple over smoky, dry woods, for a confident presence.",
-      ar: "كريم جسم فاخر برائحة منعشة وقوية، يجمع بين الفواكه المنعشة والأخشاب المدخّنة، ليمنحك حضوراً واثقاً.",
+      en: "A fresh, confident body cream for men, bringing together fresh fruit and refined woods for a strong presence.",
+      ar: "كريم جسم برائحة منعشة وواثقة للرجال، يجمع بين الفواكه المنعشة والأخشاب الراقية ليمنحك حضوراً قوياً.",
     },
     notes: { top: [NOTES.bergamot], heart: [NOTES.pineapple], base: [NOTES.woods] },
     packaging: {
@@ -157,15 +161,16 @@ export const products: Product[] = [
     familyLabel: { en: "Woody Iris", ar: "خشبي سوسني" },
     families: [
       { id: "woody", weight: 3 },
-      { id: "spicy", weight: 2 },
+      { id: "gourmand", weight: 1 },
     ],
     character: { en: "Elegant, modern, refined.", ar: "أنيق، عصري، راقٍ." },
     tagline: { en: "Iris and warm woods, quietly tailored.", ar: "سوسنٌ وأخشاب دافئة بأناقة هادئة." },
+    inspiration: { en: "Inspired by an elegant woody iris scent", ar: "مستوحى من رائحة سوسن خشبية أنيقة" },
     description: {
-      en: "A body cream with an elegant, modern scent — a rare balance of cool iris and warm woods that adds a refined touch to your everyday look.",
-      ar: "كريم جسم برائحة أنيقة وعصرية، بتوازن فريد بين السوسن والأخشاب الدافئة، يضفي لمسة راقية ومميزة على إطلالتك اليومية.",
+      en: "A refined, elegant masculine body cream bringing together iris and warm woods — made for everyday wear.",
+      ar: "كريم جسم برائحة ذكورية راقية وأنيقة تجمع بين السوسن والأخشاب الدافئة، مثالي للاستخدام اليومي.",
     },
-    notes: { top: [NOTES.spices], heart: [NOTES.iris], base: [NOTES.cedarwood] },
+    notes: { top: [NOTES.tonka], heart: [NOTES.iris], base: [NOTES.cedarwood] },
     packaging: {
       body: "#B9A68B",
       bodyShade: "#7D6C55",
@@ -199,9 +204,10 @@ export const products: Product[] = [
     ],
     character: { en: "Warm, inviting, magnetic.", ar: "دافئ، جذّاب، قريب." },
     tagline: { en: "Chestnut, vanilla and soft spice.", ar: "كستناء وفانيليا وتوابل ناعمة." },
+    inspiration: { en: "Inspired by a warm vanilla-chestnut scent", ar: "مستوحى من رائحة دافئة بالفانيليا والكستناء" },
     description: {
-      en: "A body cream with a warm, inviting scent — touches of chestnut, vanilla and soft spices. Made for evenings and special occasions.",
-      ar: "كريم جسم برائحة دافئة وجذابة، بلمسات من الكستناء والفانيليا والتوابل الناعمة. مثالي للمساء والمناسبات الخاصة.",
+      en: "A warm, inviting body cream with touches of vanilla, chestnut and warm spices — ideal for evenings and special occasions.",
+      ar: "كريم جسم برائحة دافئة وجذابة، بلمسات من الفانيليا والكستناء والتوابل الدافئة، مثالي للمساء والمناسبات الخاصة.",
     },
     notes: { top: [NOTES.spices], heart: [NOTES.chestnut], base: [NOTES.vanilla] },
     packaging: {
@@ -236,9 +242,10 @@ export const products: Product[] = [
     ],
     character: { en: "Clean, crisp, calm.", ar: "نقيّ، منعش، هادئ." },
     tagline: { en: "Mountain air, citrus and green tea.", ar: "هواء الجبال، حمضيات وشاي أخضر." },
+    inspiration: { en: "Fresh citrus-musky mountain scent", ar: "رائحة جبلية منعشة بالحمضيات والمسك" },
     description: {
-      en: "A fresh, clean body cream — a cool citrus scent with touches of green tea and musk, for a feeling of purity and freshness.",
-      ar: "كريم جسم منعش ونظيف. برائحة حمضية وثلجية منعشة مع لمسات من الشاي الأخضر والمسك، يمنحك إحساساً بالنقاء والانتعاش.",
+      en: "A clean, fresh body cream with pure citrus and musky notes, for a feeling of freshness and a distinct, clear presence.",
+      ar: "كريم جسم برائحة نظيفة ومنعشة بنفحات حمضية ومسكية نقية، يمنحك إحساساً بالانتعاش وحضوراً مميزاً وواضحاً.",
     },
     notes: { top: [NOTES.bergamot], heart: [NOTES.greenTea], base: [NOTES.musk] },
     packaging: {

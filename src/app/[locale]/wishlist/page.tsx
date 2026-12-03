@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<"/[locale]/wishlist">) 
   const t = getDictionary(locale);
   return (
     <>
-      <PageHeader title={t.wishlist.title} intro={t.wishlist.intro} />
+      <PageHeader title={t.wishlist.title} intro={t.wishlist.intro} image="ingredients-banner" />
       <div className="paper pb-28">
         <div className="container-x">
           <WishlistView />

@@ -69,7 +69,7 @@ function Chapter({ product: p, flip }: { product: Product; flip: boolean }) {
         <m.div style={{ y }} className={`lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : ""}`}>
           <LocaleLink href={`/product/${p.slug}`} className="group block overflow-hidden" aria-label={l(p.name)}>
             <div className="transition-transform duration-[1600ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]">
-              <ProductStage product={p} view="arch" className="aspect-[5/4]" title={`${l(p.name)} — ${t.common.concept}`} />
+              <ProductStage product={p} view="arch" className="aspect-[5/4]" title={l(p.name)} />
             </div>
           </LocaleLink>
         </m.div>

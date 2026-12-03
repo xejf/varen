@@ -50,7 +50,7 @@ export function StoryView() {
         <div className="container-x mt-24 grid grid-cols-1 gap-4 md:mt-36 md:grid-cols-12">
           <Reveal className="md:col-span-7" y={50}>
             <PhotoSlot src={getEditorialPhoto("story-lineup")?.src} shot="Story · Lineup" mark="I—V" sub="Collection I" className="aspect-[4/3] w-full" />
-            <p className="eyebrow mt-3 text-taupe">{t.common.concept}</p>
+
           </Reveal>
           <Reveal className="md:col-span-4 md:col-start-9 md:mt-40" y={80} delay={0.1}>
             <PhotoSlot src={getEditorialPhoto("story-texture")?.src} shot="Story · Texture" tone="light" className="aspect-[3/4] w-full" />

@@ -57,7 +57,7 @@ export function ArtOfScent() {
             </div>
             <figcaption className="mt-4 flex justify-between text-xs text-cream/50">
               <span className="eyebrow">01 — {t.art.m1}</span>
-              <span>{t.common.concept}</span>
+
             </figcaption>
           </m.figure>
           <m.figure style={{ y: y2 }}>
@@ -65,7 +65,7 @@ export function ArtOfScent() {
             <figcaption className="eyebrow mt-4 text-cream/50">02 — {t.art.m2}</figcaption>
           </m.figure>
           <m.figure style={{ y: y3 }} className="mt-16">
-            <ProductStage product={tobacco} view="lid" className="aspect-[3/4]" />
+            <ProductStage product={tobacco} view="front" className="aspect-[3/4]" />
             <figcaption className="eyebrow mt-4 text-cream/50">03 — {t.art.m3}</figcaption>
           </m.figure>
         </div>

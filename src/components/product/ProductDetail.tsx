@@ -3,6 +3,7 @@
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ProductStage, type StageView } from "@/components/art/ProductStage";
+import { getProductPhoto } from "@/lib/data/assets";
 import { QtyStepper } from "@/components/commerce/QtyStepper";
 import { Price } from "@/components/ui/Price";
 import { ArrowIcon, HeartIcon, PlusIcon, MinusIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -20,7 +21,19 @@ import { whatsappHref } from "@/lib/whatsapp";
 import { href } from "@/lib/i18n/config";
 import { useRouter } from "next/navigation";
 
-const VIEWS: StageView[] = ["front", "arch", "lid", "texture"];
+const ALL_VIEWS: StageView[] = ["front", "arch", "lid", "texture"];
+
+/** Views to show: only photographed ones (no duplicates) once any photo exists. */
+function viewsFor(p: Product): StageView[] {
+  const seen = new Set<string>();
+  const shot = ALL_VIEWS.filter((v) => {
+    const src = getProductPhoto(p.id, v)?.src;
+    if (!src || seen.has(src)) return false;
+    seen.add(src);
+    return true;
+  });
+  return shot.length ? shot : ALL_VIEWS;
+}
 
 export function ProductDetail({ product: p }: { product: Product }) {
   const { t, l, locale } = useI18n();
@@ -61,6 +74,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
               <h1 className="font-display mt-1 text-[clamp(2.5rem,4.6vw,3.9rem)] leading-[1] font-medium uppercase tracking-[0.01em] rtl:normal-case">{l(p.name)}</h1>
               {locale === "ar" && <p className="eyebrow mt-3 text-taupe" lang="en">{p.latinName}</p>}
               <p className="mt-3 text-xl text-espresso/85">{t.product.bodyCream}</p>
+              <p className="eyebrow mt-4 leading-relaxed text-stone">{l(p.inspiration)}</p>
               <span aria-hidden className="mt-6 block h-px w-16 bg-espresso/30" />
               <p className="font-display mt-6 text-xl italic text-stone rtl:not-italic">{l(p.tagline)}</p>
               <p className="mt-4 max-w-lg leading-relaxed text-espresso/80">{l(p.description)}</p>
@@ -211,6 +225,8 @@ function Gallery({ product: p }: { product: Product }) {
   const rail = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const name = l(p.name);
+  const VIEWS = viewsFor(p);
+  const hasPhotos = !!getProductPhoto(p.id, "front");
 
   // Track the visible slide with IntersectionObserver (direction-agnostic: works in RTL).
   useEffect(() => {
@@ -231,7 +247,7 @@ function Gallery({ product: p }: { product: Product }) {
         <div ref={rail} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto" aria-label={t.product.details}>
           {VIEWS.map((v, i) => (
             <div key={v} data-i={i} className="w-full shrink-0 snap-center" aria-label={fmt(t.product.image, { n: i + 1, t: VIEWS.length })}>
-              <ProductStage product={p} view={v} className="aspect-[4/5] w-full" title={`${name} — ${t.common.concept}`} />
+              <ProductStage product={p} view={v} className={`${VIEWS.length < 4 ? "aspect-[4/3]" : "aspect-[4/5]"} w-full`} title={name} />
             </div>
           ))}
         </div>
@@ -240,7 +256,7 @@ function Gallery({ product: p }: { product: Product }) {
             <span key={v} className={`h-[2px] rounded-full transition-all duration-500 ${i === index ? "w-8 bg-espresso" : "w-4 bg-espresso/25"}`} />
           ))}
         </div>
-        <span className="eyebrow absolute end-5 top-4 text-stone">{t.common.concept}</span>
+        {!hasPhotos && <span className="eyebrow absolute end-5 top-4 text-stone">{t.common.concept}</span>}
       </div>
 
       {/* desktop: editorial stack */}
@@ -248,7 +264,7 @@ function Gallery({ product: p }: { product: Product }) {
         {VIEWS.map((v, i) => (
           <m.figure
             key={v}
-            className={i === 0 ? "col-span-2" : i === 3 ? "col-span-2" : ""}
+            className={i === 0 || i === 3 || VIEWS.length < 4 ? "col-span-2" : ""}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -257,10 +273,10 @@ function Gallery({ product: p }: { product: Product }) {
             <ProductStage
               product={p}
               view={v}
-              className={i === 0 ? "aspect-[6/5]" : i === 3 ? "aspect-[16/9]" : "aspect-[4/5]"}
-              title={`${name} — ${t.common.concept}`}
+              className={i === 0 ? "aspect-[6/5]" : i === 3 || VIEWS.length < 4 ? "aspect-[16/9]" : "aspect-[4/5]"}
+              title={name}
             />
-            {i === 0 && <figcaption className="eyebrow mt-3 text-end text-taupe">{t.common.concept}</figcaption>}
+            {i === 0 && !hasPhotos && <figcaption className="eyebrow mt-3 text-end text-taupe">{t.common.concept}</figcaption>}
           </m.figure>
         ))}
       </div>

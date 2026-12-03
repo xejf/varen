@@ -14,7 +14,7 @@ export default async function Page({ params }: PageProps<"/[locale]/shop">) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHeader eyebrow="VAREN" title={t.shop.title} intro={t.shop.intro} />
+      <PageHeader eyebrow="VAREN" title={t.shop.title} intro={t.shop.intro} image="shop-banner" />
       <ShopView />
     </>
   );

@@ -20,11 +20,12 @@ export function Hero() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
-  const photoScale = useTransform(scrollYProgress, [0, 0.6], [reduce ? 1 : 0.92, 1]);
+  const photoScale = useTransform(scrollYProgress, [0, 0.6], [1, reduce ? 1 : 1.04]);
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-6%"]);
   const textY = useTransform(scrollYProgress, [0, 0.5], ["0%", reduce ? "0%" : "-40%"]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
   const photo = getEditorialPhoto("hero-campaign");
+  const mobile = getEditorialPhoto("hero-mobile");
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="paper sunlight overflow-hidden text-espresso">
@@ -70,25 +71,34 @@ export function Hero() {
 
         <m.div
           style={{ scale: photoScale, y: photoY }}
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.6, delay: 0.6, ease: EASE.out }}
           className="mt-14 w-full max-w-6xl pb-10 md:mt-20 md:pb-16"
         >
+          <PhotoSlot
+            src={mobile?.src}
+            alt={mobile ? l(mobile.alt) : t.hero.caption}
+            shot="Hero · Campaign"
+            mark="VAREN"
+            priority
+            sizes="100vw"
+            className="aspect-[6/7] w-full shadow-[0_30px_80px_-40px_rgba(46,33,27,.45)] ring-1 ring-espresso/10 sm:hidden"
+          />
           <PhotoSlot
             src={photo?.src}
             alt={photo ? l(photo.alt) : t.hero.caption}
             shot="Hero · Campaign"
-            tint="#9a7a5c33"
             mark="VAREN"
-            sub="Collection I"
             priority
             sizes="(min-width: 1152px) 1152px, 100vw"
-            className="aspect-[4/5] w-full shadow-[0_30px_80px_-40px_rgba(46,33,27,.45)] ring-1 ring-espresso/10 sm:aspect-[16/10] md:aspect-[16/8]"
+            className="hidden aspect-[24/7] w-full shadow-[0_30px_80px_-40px_rgba(46,33,27,.45)] ring-1 ring-espresso/10 sm:block"
           />
-          <p className="eyebrow mt-5 text-taupe">
-            {t.hero.caption} · {t.common.concept}
-          </p>
+          <m.p
+            className="eyebrow mt-5 text-taupe"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, delay: 1.6 }}
+          >
+            {t.hero.caption}
+          </m.p>
         </m.div>
       </div>
     </section>
