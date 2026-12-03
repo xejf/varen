@@ -13,7 +13,7 @@ export type StageView = "front" | "arch" | "lid" | "texture";
 
 export type PhotoAsset = { src: string | null; alt: Localized };
 
-/** Product shots, keyed `${productId}:${view}` (e.g. "midnight-oud:front"). */
+/** Product shots, keyed `${productId}:${view}` (e.g. "sovereign:front"). */
 export const productPhotos: Partial<Record<`${string}:${StageView}`, PhotoAsset>> = {
   // "midnight-oud:front": { src: "/images/products/midnight-oud-front.jpg", alt: { en: "Midnight Oud body cream", ar: "كريم عود منتصف الليل" } },
   // Cut from the founder's collection mockup (VAREN jar only, no other brands).

@@ -31,7 +31,7 @@ const en = {
     primary: "Discover the Collection",
     secondary: "Find Your Signature",
     scroll: "Scroll",
-    caption: "Midnight Oud · Fragrance Body Cream · 200 ml",
+    caption: "Sovereign · Fragrance Body Cream · 200 ml",
   },
   collection: {
     eyebrow: "The Signature Collection",
@@ -198,7 +198,7 @@ const en = {
   collectionPage: {
     title: "The Collection",
     eyebrow: "Collection I",
-    intro: "Nine compositions, each with its own character, packaging and point of view.",
+    intro: "Four compositions, each with its own character, packaging and point of view.",
   },
   search: {
     title: "Search",
@@ -334,7 +334,7 @@ const en = {
     title: "A house built on a simple idea.",
     p1: "Fine fragrance is usually something we spray and forget. VAREN began with a question: what if scent started on the skin, as part of a daily ritual, rather than as a final gesture at the door?",
     p2: "We set out to create body creams composed with the structure and ambition of niche perfumery — layered, considered, unmistakably masculine — and designed for the climate, culture and style of the Gulf.",
-    p3: "Our debut collection of five fragrances draws on the region's love of oud, amber and spice, alongside the clarity of woods, citrus and musk.",
+    p3: "Our debut collection of four fragrances moves from bright citrus and green tea to iris, smoked woods and warm vanilla — each composed to be worn close to the skin.",
     valuesTitle: "What we stand for",
     v1t: "Composition first",
     v1b: "Every cream begins as a fragrance brief: top, heart and base.",

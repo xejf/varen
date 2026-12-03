@@ -11,7 +11,7 @@ import { ArrowIcon } from "@/components/ui/Icons";
 import { useI18n } from "@/lib/i18n/provider";
 import { getProduct } from "@/lib/data/products";
 
-const tobacco = getProduct("golden-tobacco")!;
+const tobacco = getProduct("with-you")!;
 
 export function ArtOfScent() {
   const { t } = useI18n();

@@ -42,20 +42,6 @@ export const bundles: Bundle[] = [
     price: { AED: 329 },
     shopifyHandle: "signature-trio",
   },
-  {
-    id: "complete-collection",
-    slug: "complete-collection",
-    name: { en: "The Complete Collection", ar: "المجموعة الكاملة" },
-    description: {
-      en: "The five fragrances of Collection I, presented together.",
-      ar: "عطور المجموعة الأولى الخمسة مجتمعة.",
-    },
-    slots: 5,
-    fixed: true,
-    items: ["crimson-amber", "imperial-woods", "golden-tobacco", "midnight-oud", "royal-velvet"],
-    price: { AED: 599 },
-    shopifyHandle: "complete-collection",
-  },
 ];
 
 export const getBundle = (id: string) => bundles.find((b) => b.id === id);
