@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: "VAREN — Fragrance Beyond the Bottle",
     description:
-      "VAREN is a house of fine-fragrance body creams for men. Five signature scents composed for the skin, designed for the UAE and the GCC.",
+      "VAREN is a house of fine-fragrance body creams for men. Signature scents composed for the skin, designed for the UAE and the GCC.",
   },
   brand: { tagline: "Fragrance Beyond the Bottle." },
   nav: {
@@ -84,7 +84,7 @@ const en = {
     remove: "Remove {name}",
     add: "Add set to bag",
     complete: "Choose {n} more",
-    included: "All five fragrances included",
+    included: "The five fragrances of Collection I",
     individual: "{price} if bought individually",
     build: "Build this set",
     reset: "Clear",
@@ -198,7 +198,7 @@ const en = {
   collectionPage: {
     title: "The Collection",
     eyebrow: "Collection I",
-    intro: "Five compositions, each with its own character, packaging and point of view.",
+    intro: "Nine compositions, each with its own character, packaging and point of view.",
   },
   search: {
     title: "Search",

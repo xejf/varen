@@ -25,6 +25,11 @@ const TINT: Record<string, [string, string]> = {
   apple: ["#bcd66a", "#5f8a2a"],
   cardamom: ["#a8b57a", "#4f5c2e"],
   sandalwood: ["#e0c39c", "#9a7650"],
+  woods: ["#8a6a4e", "#3b2a1e"],
+  iris: ["#8f7fc4", "#3f2f7a"],
+  spices: ["#8a5a3a", "#2e1a10"],
+  chestnut: ["#9a5a34", "#4a2412"],
+  "green-tea": ["#8fae5a", "#3f5a22"],
 };
 
 export function NoteSwatch({ id, label, className, size = "sm" }: { id: string; label: string; className?: string; size?: "sm" | "lg" }) {

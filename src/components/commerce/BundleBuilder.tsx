@@ -24,7 +24,7 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
   const [bundleId, setBundleId] = useState(initial);
   const bundle = bundles.find((b) => b.id === bundleId) as Bundle;
   const [picks, setPicks] = useState<Record<string, string[]>>({});
-  const selection = bundle.fixed ? products.map((p) => p.id) : (picks[bundle.id] ?? []);
+  const selection = bundle.fixed ? (bundle.items ?? products.map((p) => p.id)) : (picks[bundle.id] ?? []);
   const remaining = bundle.slots - selection.length;
   const full = remaining <= 0;
 
@@ -89,7 +89,7 @@ export function BundleBuilder({ tone = "dark", initial = "signature-trio" }: { t
             )}
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-            {products.map((p) => {
+            {(bundle.fixed ? products.filter((p) => selection.includes(p.id)) : products).map((p) => {
               const count = selection.filter((x) => x === p.id).length;
               const disabled = bundle.fixed || full;
               return (

@@ -7,8 +7,10 @@ export type Bundle = {
   description: Localized;
   /** Number of fragrances the customer selects. */
   slots: number;
-  /** When true every fragrance is included and no selection is needed. */
+  /** When true the set is pre-composed and no selection is needed. */
   fixed: boolean;
+  /** Product ids in a fixed set. */
+  items?: string[];
   price: { AED: number } & Partial<Record<string, number>>;
   shopifyHandle: string;
 };
@@ -45,11 +47,12 @@ export const bundles: Bundle[] = [
     slug: "complete-collection",
     name: { en: "The Complete Collection", ar: "المجموعة الكاملة" },
     description: {
-      en: "All five VAREN fragrances, presented together.",
-      ar: "عطور ڤارين الخمسة مجتمعة.",
+      en: "The five fragrances of Collection I, presented together.",
+      ar: "عطور المجموعة الأولى الخمسة مجتمعة.",
     },
     slots: 5,
     fixed: true,
+    items: ["crimson-amber", "imperial-woods", "golden-tobacco", "midnight-oud", "royal-velvet"],
     price: { AED: 599 },
     shopifyHandle: "complete-collection",
   },
