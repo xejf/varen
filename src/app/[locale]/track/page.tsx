@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<"/[locale]/track">) {
   const t = getDictionary(locale);
   return (
     <>
-      <PageHeader title={t.track.title} intro={t.track.intro} image="ingredients-banner" />
+      <PageHeader title={t.track.title} intro={t.track.intro} image="wolf-banner" />
       <div className="paper pb-28">
         <div className="container-x">
           <TrackView />

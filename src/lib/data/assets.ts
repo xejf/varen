@@ -15,20 +15,19 @@ export type PhotoAsset = { src: string | null; alt: Localized };
 
 /** Product shots, keyed `${productId}:${view}` (e.g. "sovereign:front"). */
 export const productPhotos: Partial<Record<`${string}:${StageView}`, PhotoAsset>> = {
-  // Cut from the founder's product cards: VAREN jar and ingredients only, no other brands.
+  // front: jar cut from the founder's product cards; arch/texture: founder's campaign photography.
   "sovereign:front": { src: "/images/products/sovereign-front.jpg", alt: { en: "Sovereign fragrance body cream jar", ar: "علبة كريم الجسم سوڤرين" } },
-  "sovereign:arch": { src: "/images/products/sovereign-detail.jpg", alt: { en: "Sovereign ingredients", ar: "مكوّنات سوڤرين" } },
-  "sovereign:texture": { src: "/images/products/sovereign-detail.jpg", alt: { en: "Sovereign ingredients", ar: "مكوّنات سوڤرين" } },
+  "sovereign:arch": { src: "/images/campaign/sovereign-ritual.jpg", alt: { en: "A man applying Sovereign body cream", ar: "رجل يضع كريم الجسم سوڤرين" } },
+  "sovereign:texture": { src: "/images/campaign/sovereign-ritual.jpg", alt: { en: "A man applying Sovereign body cream", ar: "رجل يضع كريم الجسم سوڤرين" } },
   "homme:front": { src: "/images/products/homme-front.jpg", alt: { en: "Homme fragrance body cream jar", ar: "علبة كريم الجسم أوم" } },
-  "homme:arch": { src: "/images/products/homme-detail.jpg", alt: { en: "Homme ingredients", ar: "مكوّنات أوم" } },
-  "homme:texture": { src: "/images/products/homme-detail.jpg", alt: { en: "Homme ingredients", ar: "مكوّنات أوم" } },
+  "homme:arch": { src: "/images/campaign/homme-falcon.jpg", alt: { en: "Homme body cream beside a falcon", ar: "كريم الجسم أوم بجانب صقر" } },
+  "homme:texture": { src: "/images/campaign/homme-ritual.jpg", alt: { en: "A man applying Homme body cream", ar: "رجل يضع كريم الجسم أوم" } },
   "with-you:front": { src: "/images/products/with-you-front.jpg", alt: { en: "With You fragrance body cream jar", ar: "علبة كريم الجسم معك" } },
-  "with-you:arch": { src: "/images/products/with-you-detail.jpg", alt: { en: "With You ingredients", ar: "مكوّنات معك" } },
-  "with-you:texture": { src: "/images/products/with-you-detail.jpg", alt: { en: "With You ingredients", ar: "مكوّنات معك" } },
+  "with-you:arch": { src: "/images/campaign/with-you-leopard.jpg", alt: { en: "With You body cream beside a leopard at dusk", ar: "كريم الجسم معك بجانب نمر عند الغروب" } },
+  "with-you:texture": { src: "/images/campaign/with-you-leopard.jpg", alt: { en: "With You body cream beside a leopard at dusk", ar: "كريم الجسم معك بجانب نمر عند الغروب" } },
   "alpine:front": { src: "/images/products/alpine-front.jpg", alt: { en: "Alpine fragrance body cream jar", ar: "علبة كريم الجسم ألبين" } },
-  "alpine:arch": { src: "/images/products/alpine-detail.jpg", alt: { en: "Alpine ingredients", ar: "مكوّنات ألبين" } },
-  "alpine:texture": { src: "/images/products/alpine-detail.jpg", alt: { en: "Alpine ingredients", ar: "مكوّنات ألبين" } },
-  // "midnight-oud:front": { src: "/images/products/midnight-oud-front.jpg", alt: { en: "Midnight Oud body cream", ar: "كريم عود منتصف الليل" } },
+  "alpine:arch": { src: "/images/campaign/alpine-wolf.jpg", alt: { en: "Alpine body cream on a snowy summit beside a wolf", ar: "كريم الجسم ألبين على قمة مثلجة بجانب ذئب" } },
+  "alpine:texture": { src: "/images/campaign/alpine-wolf.jpg", alt: { en: "Alpine body cream on a snowy summit beside a wolf", ar: "كريم الجسم ألبين على قمة مثلجة بجانب ذئب" } },
 };
 
 /** Editorial / campaign shots, keyed by the ids in docs/IMAGE_PROMPTS.md. */
@@ -45,20 +44,26 @@ export type EditorialId =
   | "discovery"
   | "hero-mobile"
   | "shop-banner"
-  | "ingredients-banner";
+  | "ingredients-banner"
+  | "art-trail"
+  | "wolf-banner"
+  | "falcon-banner";
 
 export const editorialPhotos: Partial<Record<EditorialId, PhotoAsset>> = {
+  "falcon-banner": { src: "/images/campaign/banner-falcon.jpg", alt: { en: "Homme beside a falcon", ar: "أوم بجانب صقر" } },
+  "wolf-banner": { src: "/images/campaign/banner-wolf.jpg", alt: { en: "Alpine on a snowy summit beside a wolf", ar: "ألبين على قمة مثلجة بجانب ذئب" } },
+  "art-trail": { src: "/images/campaign/alpine-wolf.jpg", alt: { en: "Alpine on a snowy summit beside a wolf", ar: "ألبين على قمة مثلجة بجانب ذئب" } },
   "hero-campaign": { src: "/images/campaign/lineup-wide.jpg", alt: { en: "The four VAREN fragrance body creams", ar: "كريمات الجسم المعطّرة الأربعة من ڤارين" } },
   "hero-mobile": { src: "/images/campaign/lineup-grid.jpg", alt: { en: "The four VAREN fragrance body creams", ar: "كريمات الجسم المعطّرة الأربعة من ڤارين" } },
-  "art-cream": { src: "/images/products/with-you-detail.jpg", alt: { en: "Vanilla flower and chestnuts", ar: "زهرة الفانيليا والكستناء" } },
-  "art-materials": { src: "/images/campaign/ingredients.jpg", alt: { en: "The raw materials of the collection", ar: "المكوّنات الخام للمجموعة" } },
-  "ritual-1": { src: "/images/products/sovereign-detail.jpg", alt: { en: "Pineapple and bergamot", ar: "الأناناس والبرغموت" } },
-  "ritual-2": { src: "/images/campaign/lineup-grid.jpg", alt: { en: "The four VAREN jars", ar: "علب ڤارين الأربع" } },
-  "ritual-3": { src: "/images/products/alpine-detail.jpg", alt: { en: "Bergamot before snowy mountains", ar: "البرغموت أمام جبال مثلجة" } },
-  "story-lineup": { src: "/images/products/homme-front.jpg", alt: { en: "Homme fragrance body cream", ar: "كريم الجسم أوم" } },
-  "story-texture": { src: "/images/products/homme-detail.jpg", alt: { en: "Iris flower", ar: "زهرة السوسن" } },
+  "art-cream": { src: "/images/campaign/homme-ritual.jpg", alt: { en: "A man applying Homme body cream to his neck", ar: "رجل يضع كريم الجسم أوم على رقبته" } },
+  "art-materials": { src: "/images/campaign/with-you-leopard.jpg", alt: { en: "With You beside a leopard, with vanilla and chestnuts", ar: "معك بجانب نمر مع الفانيليا والكستناء" } },
+  "ritual-1": { src: "/images/campaign/sovereign-ritual.jpg", alt: { en: "A man in a bathrobe applying Sovereign", ar: "رجل برداء الحمام يضع سوڤرين" } },
+  "ritual-2": { src: "/images/campaign/homme-falcon.jpg", alt: { en: "Homme beside a falcon", ar: "أوم بجانب صقر" } },
+  "ritual-3": { src: "/images/campaign/homme-ritual.jpg", alt: { en: "A man applying Homme", ar: "رجل يضع أوم" } },
+  "story-lineup": { src: "/images/campaign/homme-falcon.jpg", alt: { en: "Homme beside a falcon", ar: "أوم بجانب صقر" } },
+  "story-texture": { src: "/images/campaign/alpine-wolf.jpg", alt: { en: "Alpine on a snowy summit beside a wolf", ar: "ألبين على قمة مثلجة بجانب ذئب" } },
   "shop-banner": { src: "/images/campaign/lineup-wide.jpg", alt: { en: "The four VAREN fragrance body creams", ar: "كريمات الجسم المعطّرة الأربعة من ڤارين" } },
-  "ingredients-banner": { src: "/images/campaign/ingredients-wide.jpg", alt: { en: "Ingredients of the four fragrances", ar: "مكوّنات العطور الأربعة" } },
+  "ingredients-banner": { src: "/images/campaign/banner-leopard.jpg", alt: { en: "With You beside a leopard at dusk", ar: "معك بجانب نمر عند الغروب" } },
   // "hero-campaign": { src: "/images/campaign/hero.jpg", alt: { en: "…", ar: "…" } },
 };
 

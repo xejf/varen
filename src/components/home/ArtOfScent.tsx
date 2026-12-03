@@ -4,14 +4,11 @@ import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { PhotoSlot } from "@/components/art/PhotoSlot";
 import { getEditorialPhoto } from "@/lib/data/assets";
-import { ProductStage } from "@/components/art/ProductStage";
 import { Reveal, RevealLines } from "@/components/motion/Reveal";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { useI18n } from "@/lib/i18n/provider";
-import { getProduct } from "@/lib/data/products";
 
-const tobacco = getProduct("with-you")!;
 
 export function ArtOfScent() {
   const { t } = useI18n();
@@ -61,11 +58,11 @@ export function ArtOfScent() {
             </figcaption>
           </m.figure>
           <m.figure style={{ y: y2 }}>
-            <PhotoSlot src={getEditorialPhoto("art-materials")?.src} shot="Art · Materials" tint="#9a7a5c" className="aspect-[3/4] w-full" />
+            <PhotoSlot src={getEditorialPhoto("art-materials")?.src} shot="Art · Materials" className="aspect-[3/4] w-full" focus="62% 50%" />
             <figcaption className="eyebrow mt-4 text-cream/50">02 — {t.art.m2}</figcaption>
           </m.figure>
           <m.figure style={{ y: y3 }} className="mt-16">
-            <ProductStage product={tobacco} view="front" className="aspect-[3/4]" />
+            <PhotoSlot src={getEditorialPhoto("art-trail")?.src} shot="Art · Trail" className="aspect-[3/4] w-full" focus="38% 50%" />
             <figcaption className="eyebrow mt-4 text-cream/50">03 — {t.art.m3}</figcaption>
           </m.figure>
         </div>
