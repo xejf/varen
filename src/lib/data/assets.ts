@@ -16,6 +16,11 @@ export type PhotoAsset = { src: string | null; alt: Localized };
 /** Product shots, keyed `${productId}:${view}` (e.g. "midnight-oud:front"). */
 export const productPhotos: Partial<Record<`${string}:${StageView}`, PhotoAsset>> = {
   // "midnight-oud:front": { src: "/images/products/midnight-oud-front.jpg", alt: { en: "Midnight Oud body cream", ar: "كريم عود منتصف الليل" } },
+  // Cut from the founder's collection mockup (VAREN jar only, no other brands).
+  "sovereign:front": { src: "/images/products/sovereign-front.jpg", alt: { en: "Sovereign fragrance body cream jar with pineapple", ar: "علبة كريم الجسم سوڤرين مع الأناناس" } },
+  "homme:front": { src: "/images/products/homme-front.jpg", alt: { en: "Homme fragrance body cream jar with iris", ar: "علبة كريم الجسم أوم مع زهرة السوسن" } },
+  "with-you:front": { src: "/images/products/with-you-front.jpg", alt: { en: "With You fragrance body cream jar with chestnuts and vanilla", ar: "علبة كريم الجسم معك مع الكستناء والفانيليا" } },
+  "alpine:front": { src: "/images/products/alpine-front.jpg", alt: { en: "Alpine fragrance body cream jar with snowy mountains", ar: "علبة كريم الجسم ألبين مع جبال مثلجة" } },
 };
 
 /** Editorial / campaign shots, keyed by the ids in docs/IMAGE_PROMPTS.md. */
